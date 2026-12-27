@@ -1,11 +1,17 @@
 import { createHash } from 'crypto';
 import type { NextFunction, Request, Response } from 'express';
-import { initializeApp } from 'firebase-admin/app';
+import { cert, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
+import { isPro } from './pro.ts';
 import firebaseConfig from '../firebase-applet-config.json' with { type: 'json' };
 
-const app = initializeApp({ projectId: firebaseConfig.projectId });
+// Fora do Google Cloud, a chave de serviço vem de uma variável de ambiente.
+const account = process.env.FIREBASE_SERVICE_ACCOUNT;
+const app = initializeApp({
+  projectId: firebaseConfig.projectId,
+  ...(account ? { credential: cert(JSON.parse(account)) } : {}),
+});
 const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -61,8 +67,8 @@ export async function protectApi(req: Request, res: Response, next: NextFunction
     try {
       const token = await getAuth(app).verifyIdToken(header.slice(7));
       key = `u_${token.uid}`;
-      // "plan" é uma custom claim: só o servidor a consegue definir.
-      tier = token.plan === 'pro' ? 'pro' : 'free';
+      res.locals.user = token;
+      tier = 'free';
     } catch {
       return res.status(401).json({ error: 'Sessão inválida. Inicie sessão novamente.' });
     }
@@ -78,7 +84,11 @@ export async function protectApi(req: Request, res: Response, next: NextFunction
     return res.status(429).json({ error: 'Muitos pedidos seguidos. Aguarde um minuto.' });
   }
 
+  // As rotas do plano Pro não gastam o limite diário.
+  if (req.path.startsWith('/pro/')) return next();
+
   try {
+    if (res.locals.user && (await isPro(res.locals.user.uid))) tier = 'pro';
     if (!(await consume(key, DAILY_LIMITS[tier]))) {
       return res.status(429).json({ error: 'Atingiu o limite diário do seu plano.' });
     }
