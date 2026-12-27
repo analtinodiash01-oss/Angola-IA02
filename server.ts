@@ -10,6 +10,7 @@ import {
   executeLiveSearchTool,
   inferDefaultCityFromTimezone,
 } from './server/liveSearch.ts';
+import { proRouter } from './server/pro.ts';
 import { protectApi } from './server/security.ts';
 
 dotenv.config();
@@ -652,6 +653,7 @@ async function startServer() {
   app.set('trust proxy', 1); // IP real atrás do proxy (Cloud Run)
   app.use('/api', protectApi);
   app.use(express.json({ limit: '10mb' }));
+  app.use('/api/pro', proRouter);
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, assistant: 'Angola IA' });
@@ -1460,6 +1462,9 @@ async function startServer() {
     }
   });
 
+  // No Vercel os ficheiros estáticos são servidos pela própria plataforma.
+  if (process.env.VERCEL) return app;
+
   const isProd = process.env.NODE_ENV === 'production';
 
   if (isProd) {
@@ -1485,9 +1490,16 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Angola IA server running on http://localhost:${PORT}`);
   });
+  return app;
 }
 
-startServer().catch((err) => {
+const appPromise = startServer().catch((err) => {
   console.error('Failed to start server:', err);
   process.exit(1);
 });
+
+// Usado pelo Vercel
+export default async function handler(req: express.Request, res: express.Response) {
+  const app = await appPromise;
+  app(req, res);
+}
