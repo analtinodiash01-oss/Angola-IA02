@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Download,
@@ -230,7 +231,7 @@ export function PhotoEditorView({
     try {
       const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
       const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
-      const res = await fetch('/api/vision/analyze', {
+      const res = await apiFetch('/api/vision/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

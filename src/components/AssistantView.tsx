@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowUp,
@@ -640,7 +641,7 @@ export function AssistantView({
     setLoadingAudioId(id);
 
     try {
-      const res = await fetch('/api/audio/tts', {
+      const res = await apiFetch('/api/audio/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,

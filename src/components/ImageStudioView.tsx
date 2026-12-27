@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useState } from 'react';
 import {
   BookmarkPlus,
@@ -141,7 +142,7 @@ export function ImageStudioView({
     setErrorMsg(null);
     try {
       const tpl = allTemplates.find((t) => t.id === activeTemplateId);
-      const res = await fetch('/api/images/generate', {
+      const res = await apiFetch('/api/images/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

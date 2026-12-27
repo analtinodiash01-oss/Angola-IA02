@@ -1,3 +1,4 @@
+import { apiFetch } from './lib/apiFetch';
 import { useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import {
@@ -514,7 +515,7 @@ function Workspace() {
   }
 
   async function transformText(text: string, action: string): Promise<string> {
-    const res = await fetch('/api/text/transform', {
+    const res = await apiFetch('/api/text/transform', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text, action }),
@@ -532,7 +533,7 @@ function Workspace() {
     level: 'iniciante' | 'intermediario' | 'avancado' = 'intermediario'
   ) {
     if (!uid) return;
-    const res = await fetch('/api/study/generate', {
+    const res = await apiFetch('/api/study/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ topic, subject, level }),
@@ -600,7 +601,7 @@ function Workspace() {
   }
 
   async function askTutor(question: string, topicContext: string): Promise<string> {
-    const res = await fetch('/api/study/explain', {
+    const res = await apiFetch('/api/study/explain', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question, topicContext }),
@@ -705,7 +706,7 @@ function Workspace() {
     };
 
     try {
-      const response = await fetch('/api/assistant/stream', {
+      const response = await apiFetch('/api/assistant/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,

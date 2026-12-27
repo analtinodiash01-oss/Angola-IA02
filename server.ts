@@ -10,6 +10,7 @@ import {
   executeLiveSearchTool,
   inferDefaultCityFromTimezone,
 } from './server/liveSearch.ts';
+import { protectApi } from './server/security.ts';
 
 dotenv.config();
 
@@ -648,6 +649,8 @@ function parseImagePayload(raw: unknown): { data: string; mimeType: string } | n
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1); // IP real atrás do proxy (Cloud Run)
+  app.use('/api', protectApi);
   app.use(express.json({ limit: '10mb' }));
 
   app.get('/api/health', (_req, res) => {
