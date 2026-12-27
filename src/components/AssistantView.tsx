@@ -723,21 +723,23 @@ export function AssistantView({
                     ? `${Math.min(guestMessagesUsed, guestLimit)}/${guestLimit} mensagens grátis`
                     : `${messages.length} mensagens`}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    stopAudioPlayback();
-                    for (const url of audioCacheRef.current.values()) {
-                      URL.revokeObjectURL(url);
-                    }
-                    audioCacheRef.current.clear();
-                    void onClearHistory();
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#dc2626] dark:hover:text-[#f87171] transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  {isGuest ? 'Limpar tela' : 'Nova conversa'}
-                </button>
+                {!isGuest && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopAudioPlayback();
+                      for (const url of audioCacheRef.current.values()) {
+                        URL.revokeObjectURL(url);
+                      }
+                      audioCacheRef.current.clear();
+                      void onClearHistory();
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#dc2626] dark:hover:text-[#f87171] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Nova conversa
+                  </button>
+                )}
               </div>
             )}
 

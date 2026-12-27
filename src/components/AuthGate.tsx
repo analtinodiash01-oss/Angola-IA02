@@ -62,7 +62,8 @@ export function AuthGate({
       const msg =
         err instanceof Error && err.message.includes('popup-closed')
           ? 'Login cancelado. Clique novamente para entrar.'
-          : 'Não foi possível entrar com o Google agora. Tente novamente.';
+          : `Não foi possível entrar com o Google (${(err as { code?: string }).code ?? 'erro desconhecido'}).`;
+      console.error('Erro no login:', err);
       setAuthError(msg);
     } finally {
       setLoading(false);
