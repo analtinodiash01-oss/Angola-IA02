@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import { Check, Copy } from 'lucide-react';
 import { sanitizeSafeUrl } from '../lib/utils';
 
@@ -48,7 +51,8 @@ export function MarkdownMessage({ content }: { content: string }) {
   return (
     <div className="min-w-0 max-w-full overflow-hidden text-sm sm:text-[15px] leading-[1.68] text-[#0f172a] dark:text-[#e2e8f0] space-y-2.5 break-words [overflow-wrap:anywhere]">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
         components={{
           h1: ({ children }) => (
             <h2 className="font-display text-lg font-semibold text-[#0f172a] dark:text-[#f8fafc] mt-4 mb-1.5">
@@ -135,7 +139,7 @@ export function MarkdownMessage({ content }: { content: string }) {
           },
         }}
       >
-        {content}
+        {content.replace(/US\$/g, 'US\\$')}
       </ReactMarkdown>
     </div>
   );
