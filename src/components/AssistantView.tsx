@@ -465,9 +465,30 @@ export function AssistantView({
     },
   });
 
+  // O ecrã só se move quando o utilizador envia uma pergunta (que sobe para o topo).
+  // Enquanto a resposta é escrita, a posição de leitura não muda.
+  const lastUserId = [...messages].reverse().find((m) => m.role === 'user')?.id;
+  const historyShown = useRef(false);
+  const [roomForReply, setRoomForReply] = useState(false);
+
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages.length, streamingText, isSending]);
+    if (!lastUserId) {
+      historyShown.current = false;
+      setRoomForReply(false);
+      return;
+    }
+    if (isSending) {
+      setRoomForReply(true);
+      requestAnimationFrame(() => {
+        const questions = document.querySelectorAll('[data-user-message]');
+        questions[questions.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    } else if (!historyShown.current) {
+      // Ao abrir uma conversa guardada, mostra o fim uma única vez.
+      endRef.current?.scrollIntoView();
+    }
+    historyShown.current = true;
+  }, [lastUserId]);
 
   useEffect(() => {
     return () => {
@@ -746,6 +767,7 @@ export function AssistantView({
             {messages.map((msg) => (
               <div
                 key={msg.id}
+                data-user-message={msg.role === 'user' ? '' : undefined}
                 className={msg.role === 'user' ? 'flex justify-end min-w-0' : 'flex justify-start min-w-0'}
               >
                 {msg.role === 'user' ? (
@@ -860,7 +882,8 @@ export function AssistantView({
             )}
           </div>
         )}
-        <div ref={endRef} />
+        {/* Espaço para a pergunta poder subir ao topo antes de a resposta chegar */}
+        <div ref={endRef} className={roomForReply ? 'min-h-[60dvh] shrink-0' : ''} />
       </div>
 
       <div className="shrink-0 px-3 sm:px-6 pb-3 sm:pb-4 pt-2 bg-[#f7f8fa] dark:bg-[#0b1120]">
