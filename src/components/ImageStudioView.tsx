@@ -1,3 +1,4 @@
+import { PhotoGenerator } from './PhotoGenerator';
 import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useState } from 'react';
 import {
@@ -253,6 +254,7 @@ export function ImageStudioView({
 
   return (
     <div className="max-w-[1220px] mx-auto px-3.5 sm:px-6 py-5 sm:py-8 space-y-6">
+      <PhotoGenerator />
       {/* Models / Templates Strip */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">

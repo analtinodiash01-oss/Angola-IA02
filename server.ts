@@ -1111,6 +1111,54 @@ async function startServer() {
   });
 
   // Real AI vector image & template generator (runs on free-tier gemini-3.5-flash-lite, sanitized SVG)
+  // Fotos realistas com o FLUX no Cloudflare Workers AI (nível gratuito diário)
+  app.post('/api/images/photo', async (req, res) => {
+    const prompt = sanitizeString(req.body?.prompt, 600);
+    const account = process.env.CF_ACCOUNT_ID?.trim();
+    const token = process.env.CF_API_TOKEN?.trim();
+    if (!prompt) return res.status(400).json({ error: 'Descreva a imagem que deseja criar.' });
+    if (!account || !token) {
+      return res.status(503).json({ error: 'A criação de fotos ainda não está configurada.' });
+    }
+    try {
+      // O FLUX entende melhor inglês; se a tradução falhar, usa o texto original.
+      let english = prompt;
+      try {
+        const translated = await getGeminiClient().models.generateContent({
+          model: MODEL,
+          contents: `Translate this image description to English. Reply with the translation only:\n${prompt}`,
+        });
+        english = translated.text?.trim().slice(0, 1500) || prompt;
+      } catch (error) {
+        console.error('Tradução da imagem falhou:', error);
+      }
+
+      const response = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
+        {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: english, steps: 4 }),
+          signal: AbortSignal.timeout(45000),
+        }
+      );
+      const data: any = await response.json().catch(() => null);
+      if (!response.ok || !data?.result?.image) {
+        console.error('Cloudflare AI:', response.status, JSON.stringify(data?.errors ?? data));
+        return res.status(response.status === 429 ? 429 : 502).json({
+          error:
+            response.status === 429
+              ? 'O limite diário de fotos foi atingido. Tente amanhã.'
+              : 'Não foi possível criar a imagem.',
+        });
+      }
+      res.json({ image: `data:image/jpeg;base64,${data.result.image}` });
+    } catch (error) {
+      console.error('Erro na foto:', error);
+      res.status(502).json({ error: 'Não foi possível criar a imagem.' });
+    }
+  });
+
   app.post('/api/images/generate', async (req, res) => {
     try {
       const prompt = sanitizeString(req.body?.prompt, 1200);
