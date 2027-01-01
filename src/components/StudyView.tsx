@@ -1,3 +1,4 @@
+import { GoldStar } from './GoldStar';
 import React, { useState } from 'react';
 import {
   ArrowLeft,
@@ -159,7 +160,8 @@ export function StudyView({
                 disabled={generating || !topic.trim()}
                 className="px-4 py-2 text-sm font-medium text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-50 transition-colors whitespace-nowrap"
               >
-                {generating ? 'Gerando...' : 'Gerar estudo'}
+                {generating && <><GoldStar size={14} />{' '}</>}
+              {generating ? 'Gerando...' : 'Gerar estudo'}
               </button>
             </div>
             {genError && <p role="alert" className="text-xs text-[#dc2626] dark:text-[#f87171]">{genError}</p>}
@@ -495,7 +497,7 @@ export function StudyView({
                     </button>
                   </form>
                   {tutorError && <p role="alert" className="text-xs text-[#dc2626] dark:text-[#f87171]">{tutorError}</p>}
-                  {askingTutor && <p className="text-xs text-[#526071] dark:text-[#94a3b8]">Preparando explicação...</p>}
+                  {askingTutor && <p role="status" className="flex items-center gap-2 text-xs text-[#526071] dark:text-[#94a3b8]"><GoldStar size={14} />Preparando explicação...</p>}
                   {tutorReply && (
                     <div className="p-4 rounded-xl bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] text-sm text-[#0f172a] dark:text-[#f1f5f9] leading-relaxed whitespace-pre-wrap break-words">
                       {tutorReply}

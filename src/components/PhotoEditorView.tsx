@@ -1,3 +1,4 @@
+import { GoldStar } from './GoldStar';
 import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -445,7 +446,8 @@ export function PhotoEditorView({
                   onClick={() => void handleAnalyze()}
                   className="px-4 py-2.5 sm:py-2 text-xs font-semibold text-white bg-[#0f172a] dark:bg-[#0f766e] rounded-lg hover:bg-[#1e293b] dark:hover:bg-[#0d5f59] disabled:opacity-50 whitespace-nowrap shrink-0"
                 >
-                  {analyzing ? 'Analisando...' : 'Analisar'}
+                  {analyzing && <><GoldStar size={14} />{' '}</>}
+              {analyzing ? 'Analisando...' : 'Analisar'}
                 </button>
               </div>
 

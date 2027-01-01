@@ -1,3 +1,4 @@
+import { GoldStar } from './GoldStar';
 import { PhotoGenerator } from './PhotoGenerator';
 import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useState } from 'react';
@@ -5,7 +6,6 @@ import {
   BookmarkPlus,
   Download,
   Image as ImageIcon,
-  Loader2,
   Palette,
   Send,
   SlidersHorizontal,
@@ -478,7 +478,7 @@ export function ImageStudioView({
           >
             {generating ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <GoldStar />
                 Criando arte...
               </>
             ) : (
@@ -500,7 +500,7 @@ export function ImageStudioView({
             <div className="min-h-[280px] sm:min-h-[380px] max-h-[60dvh] flex items-center justify-center bg-[#f1f3f6] dark:bg-[#0b1120] rounded-xl overflow-hidden p-4">
               {generating ? (
                 <div className="flex flex-col items-center gap-2.5 text-[#526071] dark:text-[#94a3b8]">
-                  <Loader2 className="w-7 h-7 animate-spin text-[#0f766e] dark:text-[#2dd4bf]" />
+                  <GoldStar size={32} />
                   <p className="text-sm font-medium">Desenhando sua arte com Angola IA...</p>
                 </div>
               ) : activeArt ? (

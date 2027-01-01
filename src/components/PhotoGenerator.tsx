@@ -1,3 +1,4 @@
+import { GoldStar } from './GoldStar';
 import { useState } from 'react';
 import { apiFetch } from '../lib/apiFetch';
 
@@ -45,7 +46,8 @@ export function PhotoGenerator() {
         onClick={() => void generate()}
         className="px-4 py-2 text-sm font-semibold text-white bg-[#0f766e] rounded-lg disabled:opacity-45"
       >
-        {loading ? 'A criar…' : 'Criar foto'}
+        {loading && <><GoldStar size={14} />{' '}</>}
+              {loading ? 'A criar…' : 'Criar foto'}
       </button>
       {error && <p role="alert" className="text-sm text-[#dc2626]">{error}</p>}
       {image && (

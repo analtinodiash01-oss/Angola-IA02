@@ -1,3 +1,4 @@
+import { GoldStar } from './GoldStar';
 import { ConversationHistory, saveConversation } from './ConversationHistory';
 import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useRef, useState } from 'react';
@@ -818,7 +819,7 @@ export function AssistantView({
                         className="inline-flex items-center gap-1 text-xs text-[#7a869a] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white"
                       >
                         {loadingAudioId === msg.id ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0f766e] dark:text-[#2dd4bf]" />
+                          <GoldStar size={14} />
                         ) : speakingId === msg.id ? (
                           <VolumeX className="w-3.5 h-3.5 text-[#0f766e] dark:text-[#2dd4bf]" />
                         ) : (
@@ -847,12 +848,15 @@ export function AssistantView({
             {isSending && (
               <div className="w-full max-w-full sm:max-w-[96%] min-w-0 space-y-2">
                 <span className="text-xs font-semibold text-[#0f766e] dark:text-[#2dd4bf] block">
-                  Angola IA
+                  Angola IA {streamingText && <GoldStar size={14} />}
                 </span>
                 {streamingText ? (
                   <MarkdownMessage content={streamingText} />
                 ) : (
-                  <p className="text-sm text-[#526071] dark:text-[#94a3b8]">Pensando...</p>
+                  <p role="status" className="flex items-center gap-2 text-sm text-[#526071] dark:text-[#94a3b8]">
+                    <GoldStar size={18} />
+                    Pensando...
+                  </p>
                 )}
                 {streamingActions.map((action, idx) => (
                   <ActionCard

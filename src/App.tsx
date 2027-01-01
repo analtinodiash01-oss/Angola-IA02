@@ -1,3 +1,4 @@
+import { GoldStar } from './components/GoldStar';
 import { apiFetch } from './lib/apiFetch';
 import { useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
@@ -909,10 +910,8 @@ function Workspace() {
 
   if (!authReady) {
     return (
-      <div className="min-h-dvh bg-[#f7f8fa] dark:bg-[#0b1120] flex items-center justify-center pt-safe pb-safe px-safe">
-        <span className="font-display text-lg font-semibold text-[#526071] dark:text-[#94a3b8]">
-          Angola IA
-        </span>
+      <div className="splash" role="status" aria-label="A carregar Angola IA">
+        <GoldStar size={56} />
       </div>
     );
   }

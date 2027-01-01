@@ -19,10 +19,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
+    <style>
+      .gold-star { display: inline-block; flex: none; vertical-align: middle; fill: #ffc62b;
+        filter: drop-shadow(0 0 3px rgba(255, 198, 43, 0.75));
+        animation: gold-spin 1.6s linear infinite; transform-origin: 50% 52%; }
+      @keyframes gold-spin { to { transform: rotate(360deg); } }
+      .splash { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center;
+        justify-content: center; background: #f7f8fa; }
+      @media (prefers-color-scheme: dark) { .splash { background: #0b1120; } }
+      @media (prefers-reduced-motion: reduce) { .gold-star { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="splash" role="status" aria-label="A carregar Angola IA">
+        <svg class="gold-star" width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.47 7.1 7.52.16-5.99 4.54 2.17 7.2L12 16.2l-6.17 4.3 2.17-7.2-5.99-4.54 7.52-.16z" /></svg>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,3 +1,4 @@
+import { GoldStar } from './GoldStar';
 import React, { useState } from 'react';
 import {
   ExternalLink,
@@ -214,6 +215,7 @@ export function ContactsView({
               disabled={!quickMessage.trim() || polishing}
               className="px-3 py-2 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 rounded-lg disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
+              {polishing && <><GoldStar size={14} />{' '}</>}
               {polishing ? 'Ajustando...' : 'Melhorar texto'}
             </button>
           </div>

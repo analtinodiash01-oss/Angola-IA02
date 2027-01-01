@@ -1,3 +1,4 @@
+import { GoldStar } from './GoldStar';
 import { useState } from 'react';
 import {
   Check,
@@ -347,7 +348,8 @@ export function DictationView({
                 onClick={() => void handleTransform(action.id)}
                 className="px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:border-[#0f766e] hover:text-[#0f766e] dark:hover:text-[#2dd4bf] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
               >
-                {transforming === action.id ? 'Aplicando...' : action.label}
+                {transforming === action.id && <><GoldStar size={14} />{' '}</>}
+              {transforming === action.id ? 'Aplicando...' : action.label}
               </button>
             ))}
           </div>
