@@ -100,7 +100,7 @@ export function ProPanel() {
         }}
         className={`shrink-0 whitespace-nowrap !py-1.5 !px-2.5 !text-xs ${button}`}
       >
-        {me?.isAdmin ? 'Administrador' : me?.isPro ? 'Pro ✓' : 'Quero o Pro'}
+        {me?.isAdmin ? 'Admin' : me?.isPro ? 'Pro ✓' : 'Quero o Pro'}
       </button>
 
       {open && createPortal(

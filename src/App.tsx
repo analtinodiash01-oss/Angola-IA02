@@ -1064,7 +1064,7 @@ function Workspace() {
                 onClick={() => void toggleFullscreen()}
                 aria-label={isFullscreen ? 'Sair da tela cheia' : 'Ativar tela cheia'}
                 title={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}
-                className="w-9 h-9 flex items-center justify-center rounded-lg text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white transition-colors shrink-0"
+                className="w-9 h-9 hidden sm:flex items-center justify-center rounded-lg text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white transition-colors shrink-0"
               >
                 {isFullscreen ? (
                   <Minimize2 className="w-4 h-4" />

@@ -1,3 +1,4 @@
+import { ConversationHistory, saveConversation } from './ConversationHistory';
 import { apiFetch } from '../lib/apiFetch';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -734,16 +735,18 @@ export function AssistantView({
             <p className="text-sm sm:text-base text-[#526071] dark:text-[#94a3b8] max-w-lg leading-relaxed">
               {greeting.subtitle}
             </p>
+            {!isGuest && <ConversationHistory />}
           </div>
         ) : (
           <div className="space-y-6 sm:space-y-7 min-w-0">
             {messages.length > 0 && (
-              <div className="flex items-center justify-between gap-2 border-b border-[#e5e8ef] dark:border-[#1f2937] pb-3">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#e5e8ef] dark:border-[#1f2937] py-2 bg-[#f7f8fa] dark:bg-[#0b1120]">
                 <span className="text-xs text-[#526071] dark:text-[#94a3b8] tabular-nums">
                   {isGuest
                     ? `${Math.min(guestMessagesUsed, guestLimit)}/${guestLimit} mensagens grátis`
                     : `${messages.length} mensagens`}
                 </span>
+                {!isGuest && <ConversationHistory />}
                 {!isGuest && (
                   <button
                     type="button"
@@ -753,6 +756,7 @@ export function AssistantView({
                         URL.revokeObjectURL(url);
                       }
                       audioCacheRef.current.clear();
+                      saveConversation(messages);
                       void onClearHistory();
                     }}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#dc2626] dark:hover:text-[#f87171] transition-colors whitespace-nowrap shrink-0"
