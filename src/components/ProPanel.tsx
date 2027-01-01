@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import { apiFetch } from '../lib/apiFetch';
@@ -97,12 +98,12 @@ export function ProPanel() {
           setOpen(true);
           void load();
         }}
-        className={`fixed right-3 top-20 z-40 shadow-lg ${button}`}
+        className={`shrink-0 whitespace-nowrap !py-1.5 !px-2.5 !text-xs ${button}`}
       >
         {me?.isAdmin ? 'Administrador' : me?.isPro ? 'Pro ✓' : 'Quero o Pro'}
       </button>
 
-      {open && (
+      {open && createPortal(
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
           <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl bg-white text-slate-900 p-4 space-y-3 text-sm">
             <div className="flex justify-between items-center">
@@ -165,6 +166,7 @@ export function ProPanel() {
                 {me?.isPro && <p>O seu plano Pro é válido até {date(me.until)}.</p>}
                 {me?.status === 'pendente' && <p>O seu pedido está à espera de aprovação.</p>}
                 <p>{PRICE}</p>
+                <p>Pro por dia: 150 mensagens, 50 pedidos de estudo, 50 de texto, 10 fotos realistas e Cérebro &amp; Evolução.</p>
                 <p>1. Pague por Multicaixa Express para <strong>{PHONE}</strong> ou por PayPal para <strong className="break-all">{PAYPAL}</strong>.</p>
                 <p>
                   2. Envie o comprovativo pelo{' '}
@@ -195,7 +197,8 @@ export function ProPanel() {
               </>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

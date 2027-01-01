@@ -81,6 +81,8 @@ import { ContactsView } from './components/ContactsView';
 import { DictationView } from './components/DictationView';
 import { TasksView } from './components/TasksView';
 import { StudyView } from './components/StudyView';
+import { ProPanel } from './components/ProPanel';
+import { useProStatus } from './lib/useProStatus';
 import { BrainEvolutionView } from './components/BrainEvolutionView';
 import { ImageStudioView, StudioPrefill } from './components/ImageStudioView';
 
@@ -126,6 +128,7 @@ function Workspace() {
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>('assistant');
+  const isProUser = useProStatus(activeTab);
 
   const [tasks, setTasks] = useState<TaskItem[]>([]);
   const [contacts, setContacts] = useState<ContactItem[]>([]);
@@ -1045,6 +1048,7 @@ function Workspace() {
             </div>
 
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              <ProPanel />
               {activeTab !== 'assistant' && (
                 <button
                   type="button"
@@ -1246,7 +1250,14 @@ function Workspace() {
             />
           )}
 
-          {activeTab === 'brain' && (
+          {activeTab === 'brain' && !isProUser && (
+            <p className="p-6 text-center text-sm text-[#526071] dark:text-[#94a3b8]">
+              {isProUser === null
+                ? 'A verificar o seu plano…'
+                : 'Cérebro & Evolução está incluído no plano Pro.'}
+            </p>
+          )}
+          {activeTab === 'brain' && isProUser && (
             <BrainEvolutionView
               profile={brainProfile}
               tasks={tasks}

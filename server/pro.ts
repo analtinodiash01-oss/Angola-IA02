@@ -37,8 +37,18 @@ async function allRecords(): Promise<ProRecord[]> {
   return (await collection().limit(500).get()).docs.map((d) => d.data() as ProRecord);
 }
 
-export async function isPro(uid: string): Promise<boolean> {
-  const record = await getRecord(uid);
+interface Account {
+  uid: string;
+  email?: string;
+  email_verified?: boolean;
+}
+
+const isAdmin = (user: Account) =>
+  user.email === ADMIN_EMAIL && user.email_verified === true;
+
+export async function isPro(user: Account): Promise<boolean> {
+  if (isAdmin(user)) return true;
+  const record = await getRecord(user.uid);
   return Boolean(record?.until && record.until > new Date().toISOString());
 }
 
@@ -52,8 +62,8 @@ proRouter.get('/me', async (_req, res) => {
   try {
     const record = await getRecord(user.uid);
     res.json({
-      isAdmin: user.email === ADMIN_EMAIL && user.email_verified === true,
-      isPro: await isPro(user.uid),
+      isAdmin: isAdmin(user),
+      isPro: await isPro(user),
       status: record?.status ?? null,
       until: record?.until ?? '',
     });

@@ -929,6 +929,7 @@ async function startServer() {
       emit({ type: 'done' });
     } catch (error) {
       console.error('Assistant stream error:', error);
+      res.locals.failed = true;
       const mapped = extractApiError(error);
       emit({ type: 'error', error: mapped.message });
     } finally {
