@@ -11,6 +11,7 @@ import {
   inferDefaultCityFromTimezone,
 } from './server/liveSearch.ts';
 import { proRouter } from './server/pro.ts';
+import { pushRouter } from './server/push.ts';
 import { protectApi } from './server/security.ts';
 
 dotenv.config();
@@ -658,6 +659,7 @@ async function startServer() {
   app.use('/api', protectApi);
   app.use(express.json({ limit: '10mb' }));
   app.use('/api/pro', proRouter);
+  app.use('/api/push', pushRouter);
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, assistant: 'Angola IA' });

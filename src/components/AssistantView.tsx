@@ -439,6 +439,42 @@ export function AssistantView({
   const [attachment, setAttachment] = useState<ImageAttachment | null>(null);
   const [showPrepModal, setShowPrepModal] = useState(false);
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
+
+  // Texto ou foto partilhados de outra app
+  useEffect(() => {
+    if (!new URLSearchParams(location.search).has('partilha')) return;
+    history.replaceState(null, '', '/');
+    void (async () => {
+      const cache = await caches.open('partilha');
+      const text = await (await cache.match('/texto'))?.text();
+      if (text) setInput(text);
+      const image = await (await cache.match('/imagem'))?.blob();
+      if (image) {
+        const file = new File([image], 'partilhada', { type: image.type });
+        setAttachment(await fileToOptimizedImageAttachment(file));
+      }
+      await caches.delete('partilha');
+    })().catch(() => setAttachmentError('Não foi possível abrir o conteúdo partilhado.'));
+  }, []);
+
+  // Atalho "Nova conversa": guarda a actual e começa outra
+  const newChatUntil = useRef(
+    new URLSearchParams(location.search).has('nova') ? Date.now() + 8000 : 0
+  );
+  useEffect(() => {
+    if (Date.now() > newChatUntil.current || !messages.length || isSending || isGuest) return;
+    newChatUntil.current = 0;
+    history.replaceState(null, '', '/');
+    saveConversation(messages);
+    void onClearHistory();
+  }, [messages.length, isGuest]);
+
+  // Vibra quando a resposta termina
+  const wasSending = useRef(false);
+  useEffect(() => {
+    if (wasSending.current && !isSending) navigator.vibrate?.(60);
+    wasSending.current = isSending;
+  }, [isSending]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [loadingAudioId, setLoadingAudioId] = useState<string | null>(null);

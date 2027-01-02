@@ -128,7 +128,9 @@ function Workspace() {
   const { isFullscreen, isImmersiveFallback, toggleFullscreen } = useFullscreen();
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [activeTab, setActiveTab] = useState<ActiveTab>('assistant');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
+    new URLSearchParams(location.search).get('tab') === 'study' ? 'study' : 'assistant'
+  );
   const isProUser = useProStatus(activeTab);
 
   const [tasks, setTasks] = useState<TaskItem[]>([]);

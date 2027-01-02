@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getFirestore } from 'firebase-admin/firestore';
+import { notify } from './push.ts';
 import firebaseConfig from '../firebase-applet-config.json' with { type: 'json' };
 
 export const ADMIN_EMAIL = 'analtinodiash01@gmail.com';
@@ -93,6 +94,7 @@ proRouter.post('/request', async (req, res) => {
       requestedAt: new Date().toISOString(),
       until: old?.until ?? '',
     });
+    await notify(ADMIN_EMAIL, 'Novo pedido Pro', `${name} enviou um pedido.`);
     res.json({ ok: true });
   } catch (error) {
     console.error(error);
@@ -134,6 +136,9 @@ proRouter.post('/admin/decide', async (req, res) => {
       record.status = 'recusado';
     }
     await saveRecord(record);
+    if (record.status === 'aprovado') {
+      await notify(record.email, 'Plano Pro activado', 'O seu plano Pro já está activo. Estamos juntos!');
+    }
     res.json({ ok: true });
   } catch (error) {
     console.error(error);

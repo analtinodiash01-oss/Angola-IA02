@@ -117,7 +117,7 @@ export async function protectApi(req: Request, res: Response, next: NextFunction
   }
 
   // As rotas do plano Pro não gastam o limite diário.
-  if (req.path.startsWith('/pro/')) return next();
+  if (req.path.startsWith('/pro/') || req.path.startsWith('/push/')) return next();
 
   const bucket = bucketFor(req.path);
   try {

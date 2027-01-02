@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
+import { enableNotifications } from '../lib/notifications';
 import { apiFetch } from '../lib/apiFetch';
 
 const PRICE = 'Preço: 3.000 Kz por 30 dias';
@@ -115,6 +116,18 @@ export function ProPanel() {
               </button>
             </div>
             {message && <p role="status" className="text-teal-800">{message}</p>}
+
+            <button
+              type="button"
+              className="underline text-teal-800"
+              onClick={() =>
+                void enableNotifications()
+                  .then(setMessage)
+                  .catch(() => setMessage('Não foi possível activar.'))
+              }
+            >
+              Activar notificações
+            </button>
 
             {me?.isAdmin ? (
               <>
