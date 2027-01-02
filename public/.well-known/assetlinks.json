@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "ao.angolaia.app",
+        "sha256_cert_fingerprints": ["71:44:75:0A:C5:64:3D:39:0B:86:75:D8:2E:91:E8:1A:B4:D7:52:0F:0C:69:79:14:EF:79:68:A6:FC:DB:D6:AE"]
+      }
+    }]
