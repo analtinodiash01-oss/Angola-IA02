@@ -64,11 +64,11 @@ function wrapPrintDocument(title: string, bodyHtml: string): string {
   <title>${escapeHtml(title)} — Angola IA</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; max-width: 780px; margin: 40px auto; padding: 0 24px; line-height: 1.65; }
-    header { border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: baseline; }
-    header strong { color: #0f766e; font-size: 18px; }
+    header { border-bottom: 2px solid #8a6100; padding-bottom: 12px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: baseline; }
+    header strong { color: #8a6100; font-size: 18px; }
     header span { color: #64748b; font-size: 12px; }
     h1 { font-size: 22px; margin-top: 0; }
-    h2 { font-size: 17px; color: #0f766e; margin-top: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    h2 { font-size: 17px; color: #8a6100; margin-top: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
     h3 { font-size: 15px; margin-top: 18px; }
     pre { background: #0f172a; color: #f1f5f9; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
     code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 13px; }
@@ -101,7 +101,7 @@ export function exportStudyDeckAsDocument(deck: StudyDeckItem): void {
   const cardsHtml = deck.flashcards
     .map(
       (c, i) =>
-        `<div class="card"><strong>Cartão ${i + 1}:</strong> ${escapeHtml(c.front)}<br /><span style="color:#0f766e;">Resposta:</span> ${escapeHtml(c.back)}</div>`
+        `<div class="card"><strong>Cartão ${i + 1}:</strong> ${escapeHtml(c.front)}<br /><span style="color:#8a6100;">Resposta:</span> ${escapeHtml(c.back)}</div>`
     )
     .join('\n');
 

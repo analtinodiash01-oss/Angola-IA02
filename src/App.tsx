@@ -1,4 +1,5 @@
-import { GoldStar } from './components/GoldStar';
+import { Splash } from './components/Splash';
+import { BrandName } from './components/BrandName';
 import { apiFetch } from './lib/apiFetch';
 import { useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
@@ -128,9 +129,7 @@ function Workspace() {
   const { isFullscreen, isImmersiveFallback, toggleFullscreen } = useFullscreen();
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
-    new URLSearchParams(location.search).get('tab') === 'study' ? 'study' : 'assistant'
-  );
+  const [activeTab, setActiveTab] = useState<ActiveTab>('assistant');
   const isProUser = useProStatus(activeTab);
 
   const [tasks, setTasks] = useState<TaskItem[]>([]);
@@ -911,11 +910,7 @@ function Workspace() {
   }
 
   if (!authReady) {
-    return (
-      <div className="splash" role="status" aria-label="A carregar Angola IA">
-        <GoldStar size={56} />
-      </div>
-    );
+    return <Splash />;
   }
 
   if (!user) {
@@ -944,13 +939,13 @@ function Workspace() {
   const openTasksCount = tasks.filter((t) => !t.completed).length;
 
   return (
-    <div className="h-dvh w-full max-w-full overflow-hidden bg-[#f7f8fa] dark:bg-[#0b1120] text-[#0f172a] dark:text-[#f1f5f9] flex">
+    <div className="h-dvh w-full max-w-full overflow-hidden bg-[#f7f8fa] dark:bg-[#160305] text-[#0f172a] dark:text-[#f1f5f9] flex">
       {!isImmersiveFallback && (
-      <aside className="hidden lg:flex w-[252px] shrink-0 bg-white dark:bg-[#111827] border-r border-[#e5e8ef] dark:border-[#1f2937] flex-col justify-between h-full pt-safe pb-safe pl-safe overflow-y-auto">
+      <aside className="hidden lg:flex w-[252px] shrink-0 bg-white dark:bg-[#220609] border-r border-[#e5e8ef] dark:border-[#46161c] flex-col justify-between h-full pt-safe pb-safe pl-safe overflow-y-auto">
         <div className="p-5 space-y-6">
           <div className="px-2 flex items-center justify-between">
             <span className="font-display text-xl font-bold tracking-tight text-[#0f172a] dark:text-[#f1f5f9]">
-              Angola IA
+              <BrandName />
             </span>
             <button
               type="button"
@@ -960,7 +955,7 @@ function Workspace() {
               }}
               title="Nova conversa"
               aria-label="Nova conversa"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] hover:text-[#0f172a] dark:hover:text-white"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -977,8 +972,8 @@ function Workspace() {
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                      : 'text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white'
+                      ? 'bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                      : 'text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] hover:text-[#0f172a] dark:hover:text-white'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
@@ -986,7 +981,7 @@ function Workspace() {
                     <span className="truncate">{item.label}</span>
                   </span>
                   {item.id === 'tasks' && openTasksCount > 0 && (
-                    <span className="text-xs tabular-nums font-mono text-[#526071] dark:text-[#94a3b8]">
+                    <span className="text-xs tabular-nums font-mono text-[#526071] dark:text-[#bfa3a5]">
                       {openTasksCount}
                     </span>
                   )}
@@ -996,17 +991,17 @@ function Workspace() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#e5e8ef] dark:border-[#1f2937] space-y-2">
+        <div className="p-4 border-t border-[#e5e8ef] dark:border-[#46161c] space-y-2">
           <div className="flex items-center gap-3 px-2 min-w-0 pb-1">
             {user.photoURL ? (
               <img
                 src={user.photoURL}
                 alt={user.displayName || 'Foto de perfil'}
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 rounded-full object-cover shrink-0 bg-[#e5e8ef] dark:bg-[#1e293b]"
+                className="w-8 h-8 rounded-full object-cover shrink-0 bg-[#e5e8ef] dark:bg-[#371015]"
               />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf] flex items-center justify-center text-xs font-semibold shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e] flex items-center justify-center text-xs font-semibold shrink-0">
                 {(user.displayName || user.email || 'U').charAt(0).toUpperCase()}
               </div>
             )}
@@ -1014,14 +1009,14 @@ function Workspace() {
               <p className="text-xs font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
                 {user.displayName || 'Minha conta'}
               </p>
-              <p className="text-[11px] text-[#526071] dark:text-[#94a3b8] truncate">{user.email}</p>
+              <p className="text-[11px] text-[#526071] dark:text-[#bfa3a5] truncate">{user.email}</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] rounded-lg transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#526071] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-white hover:bg-[#f7f8fa] dark:hover:bg-[#371015] rounded-lg transition-colors"
           >
             {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             {isDark ? 'Modo claro' : 'Modo escuro'}
@@ -1030,7 +1025,7 @@ function Workspace() {
           <button
             type="button"
             onClick={() => void signOutUser()}
-            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] rounded-lg transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-[#526071] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-white hover:bg-[#f7f8fa] dark:hover:bg-[#371015] rounded-lg transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sair da conta
@@ -1040,7 +1035,7 @@ function Workspace() {
       )}
 
       <div className="flex-1 min-w-0 min-h-0 flex flex-col">
-        <header className="shrink-0 z-30 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-b border-[#e5e8ef] dark:border-[#1f2937] pt-safe px-safe">
+        <header className="shrink-0 z-30 bg-white/95 dark:bg-[#220609]/95 backdrop-blur border-b border-[#e5e8ef] dark:border-[#46161c] pt-safe px-safe">
           <div className="h-14 lg:h-16 px-3.5 sm:px-6 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <h1 className="font-display text-base sm:text-lg font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
@@ -1054,7 +1049,7 @@ function Workspace() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('assistant')}
-                  className="px-2.5 sm:px-3.5 py-1.5 text-xs font-medium text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] transition-colors whitespace-nowrap shrink-0"
+                  className="px-2.5 sm:px-3.5 py-1.5 text-xs font-medium text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span className="sm:hidden">Chat</span>
                   <span className="hidden sm:inline">Abrir chat</span>
@@ -1065,7 +1060,7 @@ function Workspace() {
                 onClick={() => void toggleFullscreen()}
                 aria-label={isFullscreen ? 'Sair da tela cheia' : 'Ativar tela cheia'}
                 title={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}
-                className="w-9 h-9 hidden sm:flex items-center justify-center rounded-lg text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white transition-colors shrink-0"
+                className="w-9 h-9 hidden sm:flex items-center justify-center rounded-lg text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] hover:text-[#0f172a] dark:hover:text-white transition-colors shrink-0"
               >
                 {isFullscreen ? (
                   <Minimize2 className="w-4 h-4" />
@@ -1080,8 +1075,8 @@ function Workspace() {
                 title="Gerar Imagens e Modelos"
                 className={`lg:hidden w-9 h-9 flex items-center justify-center rounded-lg transition-colors shrink-0 ${
                   activeTab === 'image_studio'
-                    ? 'bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                    : 'text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]'
+                    ? 'bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                    : 'text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]'
                 }`}
               >
                 <Palette className="w-4 h-4" />
@@ -1093,8 +1088,8 @@ function Workspace() {
                 title="Cérebro e Evolução"
                 className={`lg:hidden w-9 h-9 flex items-center justify-center rounded-lg transition-colors shrink-0 ${
                   activeTab === 'brain'
-                    ? 'bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                    : 'text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]'
+                    ? 'bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                    : 'text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]'
                 }`}
               >
                 <Brain className="w-4 h-4" />
@@ -1104,7 +1099,7 @@ function Workspace() {
                 onClick={toggleTheme}
                 aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
                 title={isDark ? 'Modo claro' : 'Modo escuro'}
-                className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] shrink-0"
+                className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] shrink-0"
               >
                 {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -1113,7 +1108,7 @@ function Workspace() {
                 onClick={() => void signOutUser()}
                 aria-label="Sair da conta"
                 title="Sair da conta"
-                className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] shrink-0"
+                className="lg:hidden w-9 h-9 flex items-center justify-center rounded-lg text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] shrink-0"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -1124,7 +1119,7 @@ function Workspace() {
         {globalError && (
           <div
             role="alert"
-            className="shrink-0 mx-3.5 sm:mx-6 mt-3 flex items-center justify-between gap-3 px-4 py-2 text-xs text-[#dc2626] dark:text-[#f87171] bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg"
+            className="shrink-0 mx-3.5 sm:mx-6 mt-3 flex items-center justify-between gap-3 px-4 py-2 text-xs text-[#dc2626] dark:text-[#f87171] bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg"
           >
             <span className="min-w-0 break-words">{globalError}</span>
             <button
@@ -1252,7 +1247,7 @@ function Workspace() {
           )}
 
           {activeTab === 'brain' && !isProUser && (
-            <p className="p-6 text-center text-sm text-[#526071] dark:text-[#94a3b8]">
+            <p className="p-6 text-center text-sm text-[#526071] dark:text-[#bfa3a5]">
               {isProUser === null
                 ? 'A verificar o seu plano…'
                 : 'Cérebro & Evolução está incluído no plano Pro.'}
@@ -1280,7 +1275,7 @@ function Workspace() {
         {!isImmersiveFallback && (
           <nav
             aria-label="Navegação principal"
-            className="lg:hidden shrink-0 z-30 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-t border-[#e5e8ef] dark:border-[#1f2937] pb-safe px-safe"
+            className="lg:hidden shrink-0 z-30 bg-white/95 dark:bg-[#220609]/95 backdrop-blur border-t border-[#e5e8ef] dark:border-[#46161c] pb-safe px-safe"
           >
             <div className="h-[60px] grid grid-cols-6 items-stretch">
               {NAV_ITEMS.map((item) => {
@@ -1293,8 +1288,8 @@ function Workspace() {
                     onClick={() => setActiveTab(item.id)}
                     className={`min-w-0 flex flex-col items-center justify-center gap-0.5 text-[10px] leading-tight font-medium transition-colors px-0.5 ${
                       active
-                        ? 'text-[#0f766e] dark:text-[#2dd4bf]'
-                        : 'text-[#526071] dark:text-[#94a3b8]'
+                        ? 'text-[#8a6100] dark:text-[#e0a92e]'
+                        : 'text-[#526071] dark:text-[#bfa3a5]'
                     }`}
                   >
                     <Icon className="w-[18px] h-[18px] shrink-0" />

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
-import { enableNotifications } from '../lib/notifications';
 import { apiFetch } from '../lib/apiFetch';
 
 const PRICE = 'Preço: 3.000 Kz por 30 dias';
@@ -45,7 +44,7 @@ async function api(path: string, body?: unknown) {
 
 const field =
   'w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 text-sm';
-const button = 'rounded-lg bg-teal-700 text-white px-3 py-2 text-sm font-semibold';
+const button = 'rounded-lg bg-yellow-700 text-white px-3 py-2 text-sm font-semibold';
 const date = (iso: string) => new Date(iso).toLocaleDateString('pt-PT');
 
 export function ProPanel() {
@@ -115,19 +114,7 @@ export function ProPanel() {
                 Fechar
               </button>
             </div>
-            {message && <p role="status" className="text-teal-800">{message}</p>}
-
-            <button
-              type="button"
-              className="underline text-teal-800"
-              onClick={() =>
-                void enableNotifications()
-                  .then(setMessage)
-                  .catch(() => setMessage('Não foi possível activar.'))
-              }
-            >
-              Activar notificações
-            </button>
+            {message && <p role="status" className="text-yellow-800">{message}</p>}
 
             {me?.isAdmin ? (
               <>
@@ -183,7 +170,7 @@ export function ProPanel() {
                 <p>1. Pague por Multicaixa Express para <strong>{PHONE}</strong> ou por PayPal para <strong className="break-all">{PAYPAL}</strong>.</p>
                 <p>
                   2. Envie o comprovativo pelo{' '}
-                  <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="underline text-teal-800">
+                  <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="underline text-yellow-800">
                     WhatsApp {PHONE}
                   </a>
                   .

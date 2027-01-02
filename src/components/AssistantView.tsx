@@ -1,3 +1,4 @@
+import { BrandName } from './BrandName';
 import { GoldStar } from './GoldStar';
 import { ConversationHistory, saveConversation } from './ConversationHistory';
 import { apiFetch } from '../lib/apiFetch';
@@ -133,10 +134,10 @@ function ActionCard({
   if (action.type === 'whatsapp') {
     const waUrl = buildWhatsAppUrl(phone, message);
     return (
-      <div className="mt-3 border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl bg-white dark:bg-[#111827] p-3.5 sm:p-4 space-y-3 min-w-0">
+      <div className="mt-3 border border-[#e5e8ef] dark:border-[#46161c] rounded-xl bg-white dark:bg-[#220609] p-3.5 sm:p-4 space-y-3 min-w-0">
         <div className="flex items-center justify-between gap-2 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
-            <MessageSquare className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+            <MessageSquare className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
             <span className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
               WhatsApp · {action.contactName || 'Destinatário'}
             </span>
@@ -144,10 +145,10 @@ function ActionCard({
           <button
             type="button"
             onClick={() => void handleCopy(message)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-white whitespace-nowrap shrink-0"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-[#0f766e] dark:text-[#2dd4bf]" />
+              <Check className="w-3.5 h-3.5 text-[#8a6100] dark:text-[#e0a92e]" />
             ) : (
               <Copy className="w-3.5 h-3.5" />
             )}
@@ -162,26 +163,26 @@ function ActionCard({
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Telefone com DDI/DDD (ex: +244 923 000 000)"
             aria-label="Telefone do destinatário"
-            className="w-full min-w-0 px-3 py-2 text-base sm:text-sm font-mono tabular-nums text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg focus:outline-none focus:border-[#0f766e]"
+            className="w-full min-w-0 px-3 py-2 text-base sm:text-sm font-mono tabular-nums text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg focus:outline-none focus:border-[#8a6100]"
           />
           <textarea
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             aria-label="Mensagem do WhatsApp"
-            className="w-full min-w-0 px-3 py-2 text-base sm:text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg focus:outline-none focus:border-[#0f766e] resize-y"
+            className="w-full min-w-0 px-3 py-2 text-base sm:text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg focus:outline-none focus:border-[#8a6100] resize-y"
           />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <span className="text-xs text-[#526071] dark:text-[#94a3b8] min-w-0">
+          <span className="text-xs text-[#526071] dark:text-[#bfa3a5] min-w-0">
             {phone ? 'Pronto para abrir com a mensagem preenchida.' : 'Sem número: escolha o contato no WhatsApp.'}
           </span>
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] transition-colors whitespace-nowrap shrink-0"
           >
             Abrir no WhatsApp
             <ExternalLink className="w-3.5 h-3.5" />
@@ -194,15 +195,15 @@ function ActionCard({
   if (action.type === 'call') {
     const telUrl = buildTelUrl(phone);
     return (
-      <div className="mt-3 border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl bg-white dark:bg-[#111827] p-3.5 sm:p-4 space-y-3 min-w-0">
+      <div className="mt-3 border border-[#e5e8ef] dark:border-[#46161c] rounded-xl bg-white dark:bg-[#220609] p-3.5 sm:p-4 space-y-3 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
-          <Phone className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+          <Phone className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
           <span className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
             Ligação · {action.contactName || 'Contato'}
           </span>
         </div>
         {action.reason && (
-          <p className="text-xs text-[#526071] dark:text-[#94a3b8] break-words">Assunto: {action.reason}</p>
+          <p className="text-xs text-[#526071] dark:text-[#bfa3a5] break-words">Assunto: {action.reason}</p>
         )}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <input
@@ -210,12 +211,12 @@ function ActionCard({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Digite o número"
-            className="flex-1 min-w-0 px-3 py-2 text-base sm:text-sm font-mono tabular-nums text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg focus:outline-none focus:border-[#0f766e]"
+            className="flex-1 min-w-0 px-3 py-2 text-base sm:text-sm font-mono tabular-nums text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg focus:outline-none focus:border-[#8a6100]"
           />
           {telUrl ? (
             <a
               href={telUrl}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] transition-colors whitespace-nowrap shrink-0"
             >
               <Phone className="w-3.5 h-3.5" />
               Ligar agora
@@ -224,7 +225,7 @@ function ActionCard({
             <button
               type="button"
               onClick={() => onNavigate('contacts')}
-              className="px-4 py-2 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015] transition-colors whitespace-nowrap shrink-0"
             >
               Ver contatos
             </button>
@@ -236,12 +237,12 @@ function ActionCard({
 
   if (action.type === 'task') {
     return (
-      <div className="mt-3 border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl bg-white dark:bg-[#111827] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-3 border border-[#e5e8ef] dark:border-[#46161c] rounded-xl bg-white dark:bg-[#220609] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
             {isGuest ? `Sugestão de tarefa: ${action.title}` : `Tarefa salva: ${action.title}`}
           </p>
-          <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+          <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
             {CATEGORY_LABELS[action.category ?? 'pessoal']} · Prioridade{' '}
             {PRIORITY_LABELS[action.priority ?? 'media']}
             {action.dueDate ? ` · ${formatShortDate(action.dueDate)}` : ''}
@@ -250,7 +251,7 @@ function ActionCard({
         <button
           type="button"
           onClick={() => (isGuest ? onRequireSignIn?.() : onNavigate('tasks'))}
-          className="px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 transition-colors whitespace-nowrap shrink-0"
+          className="px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 transition-colors whitespace-nowrap shrink-0"
         >
           {isGuest ? 'Entrar p/ salvar' : 'Ver tarefas'}
         </button>
@@ -260,10 +261,10 @@ function ActionCard({
 
   if (action.type === 'note') {
     return (
-      <div className="mt-3 border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl bg-white dark:bg-[#111827] p-4 space-y-2">
+      <div className="mt-3 border border-[#e5e8ef] dark:border-[#46161c] rounded-xl bg-white dark:bg-[#220609] p-4 space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <FileText className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+            <FileText className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
             <span className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
               {isGuest ? `Rascunho · ${action.title}` : `Texto salvo · ${action.title}`}
             </span>
@@ -272,14 +273,14 @@ function ActionCard({
             <button
               type="button"
               onClick={() => void handleCopy(action.content ?? '')}
-              className="text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white whitespace-nowrap"
+              className="text-xs font-medium text-[#526071] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-white whitespace-nowrap"
             >
               {copied ? 'Copiado' : 'Copiar'}
             </button>
             <button
               type="button"
               onClick={() => (isGuest ? onRequireSignIn?.() : onNavigate('dictation'))}
-              className="px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 transition-colors whitespace-nowrap"
+              className="px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 transition-colors whitespace-nowrap"
             >
               {isGuest ? 'Entrar p/ salvar' : 'Abrir editor'}
             </button>
@@ -291,14 +292,14 @@ function ActionCard({
 
   if (action.type === 'study') {
     return (
-      <div className="mt-3 border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl bg-white dark:bg-[#111827] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-3 border border-[#e5e8ef] dark:border-[#46161c] rounded-xl bg-white dark:bg-[#220609] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <BookOpen className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+          <BookOpen className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
               Estudo: {action.topic || action.title}
             </p>
-            <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+            <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
               {action.subject || 'Geral'} · Resumo, flashcards e quiz
             </p>
           </div>
@@ -318,7 +319,7 @@ function ActionCard({
               setGeneratingStudy(false);
             }
           }}
-          className="px-4 py-2 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+          className="px-4 py-2 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
         >
           {isGuest ? 'Entrar p/ gerar' : generatingStudy ? 'Gerando...' : 'Abrir material'}
         </button>
@@ -328,16 +329,16 @@ function ActionCard({
 
   if (action.type === 'memory') {
     return (
-      <div className="mt-3 border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl bg-white dark:bg-[#111827] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-3 border border-[#e5e8ef] dark:border-[#46161c] rounded-xl bg-white dark:bg-[#220609] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <Brain className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+          <Brain className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] break-words">
               {isGuest
                 ? `Para memorizar: ${action.fact || action.title}`
                 : `Memorizado: ${action.fact || action.title}`}
             </p>
-            <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+            <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
               {isGuest
                 ? 'Inicie sessão para salvar esta memória no seu Cérebro Pessoal.'
                 : 'Salvo no seu Cérebro Pessoal para as próximas conversas.'}
@@ -347,7 +348,7 @@ function ActionCard({
         <button
           type="button"
           onClick={() => (isGuest ? onRequireSignIn?.() : onNavigate('brain'))}
-          className="px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 transition-colors whitespace-nowrap shrink-0"
+          className="px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 transition-colors whitespace-nowrap shrink-0"
         >
           {isGuest ? 'Entrar p/ salvar' : 'Ver memória'}
         </button>
@@ -357,14 +358,14 @@ function ActionCard({
 
   if (action.type === 'image_template') {
     return (
-      <div className="mt-3 border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl bg-white dark:bg-[#111827] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-3 border border-[#e5e8ef] dark:border-[#46161c] rounded-xl bg-white dark:bg-[#220609] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <Palette className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+          <Palette className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
               Arte pronta: {action.title}
             </p>
-            <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+            <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
               {action.style || 'Moderno'} · {action.aspectRatio || '1:1'}
             </p>
           </div>
@@ -383,7 +384,7 @@ function ActionCard({
               aspectRatio: action.aspectRatio,
             });
           }}
-          className="px-4 py-2 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] transition-colors whitespace-nowrap shrink-0"
+          className="px-4 py-2 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] transition-colors whitespace-nowrap shrink-0"
         >
           {isGuest ? 'Entrar p/ gerar' : 'Abrir no Estúdio'}
         </button>
@@ -426,7 +427,7 @@ export function AssistantView({
   const guestLimitReached = isGuest && guestMessagesUsed >= guestLimit;
   const [input, setInput] = useState('');
   const [mode, setMode] = useState<ResponseMode>('fast');
-  const [useSearch, setUseSearch] = useState(true);
+  const [useSearch, setUseSearch] = useState(false);
   const [localSpecialistId, setLocalSpecialistId] = useState('geral');
   const activeSpecialistId = specialistId ?? localSpecialistId;
   const setActiveSpecialistId = (id: string) => {
@@ -439,42 +440,6 @@ export function AssistantView({
   const [attachment, setAttachment] = useState<ImageAttachment | null>(null);
   const [showPrepModal, setShowPrepModal] = useState(false);
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
-
-  // Texto ou foto partilhados de outra app
-  useEffect(() => {
-    if (!new URLSearchParams(location.search).has('partilha')) return;
-    history.replaceState(null, '', '/');
-    void (async () => {
-      const cache = await caches.open('partilha');
-      const text = await (await cache.match('/texto'))?.text();
-      if (text) setInput(text);
-      const image = await (await cache.match('/imagem'))?.blob();
-      if (image) {
-        const file = new File([image], 'partilhada', { type: image.type });
-        setAttachment(await fileToOptimizedImageAttachment(file));
-      }
-      await caches.delete('partilha');
-    })().catch(() => setAttachmentError('Não foi possível abrir o conteúdo partilhado.'));
-  }, []);
-
-  // Atalho "Nova conversa": guarda a actual e começa outra
-  const newChatUntil = useRef(
-    new URLSearchParams(location.search).has('nova') ? Date.now() + 8000 : 0
-  );
-  useEffect(() => {
-    if (Date.now() > newChatUntil.current || !messages.length || isSending || isGuest) return;
-    newChatUntil.current = 0;
-    history.replaceState(null, '', '/');
-    saveConversation(messages);
-    void onClearHistory();
-  }, [messages.length, isGuest]);
-
-  // Vibra quando a resposta termina
-  const wasSending = useRef(false);
-  useEffect(() => {
-    if (wasSending.current && !isSending) navigator.vibrate?.(60);
-    wasSending.current = isSending;
-  }, [isSending]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [loadingAudioId, setLoadingAudioId] = useState<string | null>(null);
@@ -769,7 +734,7 @@ export function AssistantView({
             >
               {greeting.headline}
             </h2>
-            <p className="text-sm sm:text-base text-[#526071] dark:text-[#94a3b8] max-w-lg leading-relaxed">
+            <p className="text-sm sm:text-base text-[#526071] dark:text-[#bfa3a5] max-w-lg leading-relaxed">
               {greeting.subtitle}
             </p>
             {!isGuest && <ConversationHistory />}
@@ -777,8 +742,8 @@ export function AssistantView({
         ) : (
           <div className="space-y-6 sm:space-y-7 min-w-0">
             {messages.length > 0 && (
-              <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#e5e8ef] dark:border-[#1f2937] py-2 bg-[#f7f8fa] dark:bg-[#0b1120]">
-                <span className="text-xs text-[#526071] dark:text-[#94a3b8] tabular-nums">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#e5e8ef] dark:border-[#46161c] py-2 bg-[#f7f8fa] dark:bg-[#160305]">
+                <span className="text-xs text-[#526071] dark:text-[#bfa3a5] tabular-nums">
                   {isGuest
                     ? `${Math.min(guestMessagesUsed, guestLimit)}/${guestLimit} mensagens grátis`
                     : `${messages.length} mensagens`}
@@ -796,7 +761,7 @@ export function AssistantView({
                       saveConversation(messages);
                       void onClearHistory();
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#dc2626] dark:hover:text-[#f87171] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#526071] dark:text-[#bfa3a5] hover:text-[#dc2626] dark:hover:text-[#f87171] transition-colors whitespace-nowrap shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Nova conversa
@@ -812,13 +777,13 @@ export function AssistantView({
                 className={msg.role === 'user' ? 'flex justify-end min-w-0' : 'flex justify-start min-w-0'}
               >
                 {msg.role === 'user' ? (
-                  <div className="max-w-[88%] sm:max-w-[75%] bg-[#0f172a] dark:bg-[#0f766e] text-white rounded-2xl px-4 py-2.5 sm:py-3 text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                  <div className="max-w-[88%] sm:max-w-[75%] bg-[#0f172a] dark:bg-[#8a6100] text-white rounded-2xl px-4 py-2.5 sm:py-3 text-sm leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                     {msg.text}
                   </div>
                 ) : (
                   <div className="w-full max-w-full sm:max-w-[96%] min-w-0 space-y-2">
-                    <span className="text-xs font-semibold text-[#0f766e] dark:text-[#2dd4bf] block">
-                      Angola IA
+                    <span className="text-xs font-semibold text-[#8a6100] dark:text-[#e0a92e] block">
+                      <BrandName />
                     </span>
                     <MarkdownMessage content={msg.text} />
 
@@ -840,10 +805,10 @@ export function AssistantView({
                       <button
                         type="button"
                         onClick={() => void handleCopyMessage(msg.id, msg.text)}
-                        className="inline-flex items-center gap-1 text-xs text-[#7a869a] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white"
+                        className="inline-flex items-center gap-1 text-xs text-[#7a869a] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-white"
                       >
                         {copiedId === msg.id ? (
-                          <Check className="w-3.5 h-3.5 text-[#0f766e] dark:text-[#2dd4bf]" />
+                          <Check className="w-3.5 h-3.5 text-[#8a6100] dark:text-[#e0a92e]" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
@@ -852,12 +817,12 @@ export function AssistantView({
                       <button
                         type="button"
                         onClick={() => void handleToggleSpeak(msg.id, msg.text)}
-                        className="inline-flex items-center gap-1 text-xs text-[#7a869a] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white"
+                        className="inline-flex items-center gap-1 text-xs text-[#7a869a] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-white"
                       >
                         {loadingAudioId === msg.id ? (
                           <GoldStar size={14} />
                         ) : speakingId === msg.id ? (
-                          <VolumeX className="w-3.5 h-3.5 text-[#0f766e] dark:text-[#2dd4bf]" />
+                          <VolumeX className="w-3.5 h-3.5 text-[#8a6100] dark:text-[#e0a92e]" />
                         ) : (
                           <Volume2 className="w-3.5 h-3.5" />
                         )}
@@ -870,7 +835,7 @@ export function AssistantView({
                       <button
                         type="button"
                         onClick={() => exportMessageAsDocument(msg.text)}
-                        className="inline-flex items-center gap-1 text-xs text-[#7a869a] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-white"
+                        className="inline-flex items-center gap-1 text-xs text-[#7a869a] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-white"
                       >
                         <Download className="w-3.5 h-3.5" />
                         Exportar
@@ -883,13 +848,13 @@ export function AssistantView({
 
             {isSending && (
               <div className="w-full max-w-full sm:max-w-[96%] min-w-0 space-y-2">
-                <span className="text-xs font-semibold text-[#0f766e] dark:text-[#2dd4bf] block">
-                  Angola IA {streamingText && <GoldStar size={14} />}
+                <span className="text-xs font-semibold text-[#8a6100] dark:text-[#e0a92e] block">
+                  <BrandName /> {streamingText && <GoldStar size={14} />}
                 </span>
                 {streamingText ? (
                   <MarkdownMessage content={streamingText} />
                 ) : (
-                  <p role="status" className="flex items-center gap-2 text-sm text-[#526071] dark:text-[#94a3b8]">
+                  <p role="status" className="flex items-center gap-2 text-sm text-[#526071] dark:text-[#bfa3a5]">
                     <GoldStar size={18} />
                     Pensando...
                   </p>
@@ -907,7 +872,7 @@ export function AssistantView({
                   />
                 ))}
                 {streamingSources.length > 0 && (
-                  <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#526071] dark:text-[#94a3b8]">
+                  <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#526071] dark:text-[#bfa3a5]">
                     <span className="font-medium text-[#0f172a] dark:text-[#f1f5f9]">Fontes:</span>
                     {streamingSources.map((s) => (
                       <a
@@ -915,7 +880,7 @@ export function AssistantView({
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#0f766e] dark:text-[#2dd4bf] underline underline-offset-2 truncate max-w-[240px]"
+                        className="text-[#8a6100] dark:text-[#e0a92e] underline underline-offset-2 truncate max-w-[240px]"
                       >
                         {s.title || s.url}
                       </a>
@@ -930,11 +895,11 @@ export function AssistantView({
         <div ref={endRef} className={roomForReply ? 'min-h-[60dvh] shrink-0' : ''} />
       </div>
 
-      <div className="shrink-0 px-3 sm:px-6 pb-3 sm:pb-4 pt-2 bg-[#f7f8fa] dark:bg-[#0b1120]">
+      <div className="shrink-0 px-3 sm:px-6 pb-3 sm:pb-4 pt-2 bg-[#f7f8fa] dark:bg-[#160305]">
         {(apiError || speech.error || attachmentError || audioError) && (
           <div
             role="alert"
-            className="mb-2.5 flex items-center justify-between gap-3 text-xs text-[#dc2626] dark:text-[#f87171] bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg px-3 py-2"
+            className="mb-2.5 flex items-center justify-between gap-3 text-xs text-[#dc2626] dark:text-[#f87171] bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg px-3 py-2"
           >
             <span className="min-w-0 break-words">
               {apiError || speech.error || attachmentError || audioError}
@@ -963,12 +928,12 @@ export function AssistantView({
         />
 
         {guestLimitReached && !isSending ? (
-          <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1 min-w-0">
               <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
                 Você atingiu o limite de {guestLimit} mensagens sem iniciar sessão.
               </p>
-              <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+              <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
                 Entre com sua conta Google para continuar conversando sem limites e salvar tudo na nuvem.
               </p>
             </div>
@@ -976,7 +941,7 @@ export function AssistantView({
               type="button"
               disabled={signInLoading}
               onClick={() => onRequireSignIn?.()}
-              className="px-5 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
             >
               {signInLoading ? 'Conectando...' : 'Entrar com Google'}
             </button>
@@ -984,12 +949,12 @@ export function AssistantView({
         ) : (
         <form
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-[#111827] border border-[#dfe3eb] dark:border-[#1f2937] rounded-2xl p-2 sm:p-2.5 focus-within:border-[#0f766e] transition-colors space-y-2"
+          className="bg-white dark:bg-[#220609] border border-[#dfe3eb] dark:border-[#46161c] rounded-2xl p-2 sm:p-2.5 focus-within:border-[#8a6100] transition-colors space-y-2"
         >
           {attachment && (
             <div className="flex items-center justify-between gap-3 px-2 pt-1 min-w-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border border-[#e5e8ef] dark:border-[#1f2937] shrink-0">
+                <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border border-[#e5e8ef] dark:border-[#46161c] shrink-0">
                   <img
                     src={attachment.previewUrl}
                     alt={attachment.name}
@@ -1016,7 +981,7 @@ export function AssistantView({
               <button
                 type="button"
                 onClick={() => setShowPrepModal(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] bg-[#ecf7f5] dark:bg-[#0f766e]/20 border border-[#0f766e]/25 rounded-lg hover:opacity-90 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] bg-[#fbf3dc] dark:bg-[#8a6100]/20 border border-[#8a6100]/25 rounded-lg hover:opacity-90 whitespace-nowrap shrink-0"
               >
                 <Crop className="w-3.5 h-3.5" />
                 Ajustar p/ IA
@@ -1025,7 +990,7 @@ export function AssistantView({
           )}
 
           {speech.isListening && (
-            <p className="px-2 text-xs text-[#0f766e] dark:text-[#2dd4bf] break-words">
+            <p className="px-2 text-xs text-[#8a6100] dark:text-[#e0a92e] break-words">
               Ouvindo... {speech.interimText ? `"${speech.interimText}"` : 'fale sua pergunta.'}
             </p>
           )}
@@ -1047,7 +1012,7 @@ export function AssistantView({
                 onClick={() => fileRef.current?.click()}
                 title="Anexar foto (exercícios, código, documentos)"
                 aria-label="Anexar foto"
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white transition-colors shrink-0"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] hover:text-[#0f172a] dark:hover:text-white transition-colors shrink-0"
               >
                 <ImagePlus className="w-4 h-4" />
               </button>
@@ -1060,7 +1025,7 @@ export function AssistantView({
                 className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
                   speech.isListening
                     ? 'bg-[#dc2626] text-white'
-                    : 'text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white'
+                    : 'text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] hover:text-[#0f172a] dark:hover:text-white'
                 }`}
               >
                 {speech.isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -1071,8 +1036,8 @@ export function AssistantView({
                 onClick={() => setUseSearch((prev) => !prev)}
                 className={`inline-flex items-center gap-1 px-2.5 h-8 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                   useSearch
-                    ? 'border-[#0f766e]/40 bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                    : 'border-transparent text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]'
+                    ? 'border-[#8a6100]/40 bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                    : 'border-transparent text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]'
                 }`}
               >
                 <Globe className="w-3.5 h-3.5" />
@@ -1083,7 +1048,7 @@ export function AssistantView({
                 value={mode}
                 onChange={(e) => setMode(e.target.value as ResponseMode)}
                 aria-label="Modo de resposta"
-                className="h-8 px-2 text-xs font-medium text-[#526071] dark:text-[#cbd5e1] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#1f2937] rounded-lg focus:outline-none focus:border-[#0f766e] shrink-0"
+                className="h-8 px-2 text-xs font-medium text-[#526071] dark:text-[#cbd5e1] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#46161c] rounded-lg focus:outline-none focus:border-[#8a6100] shrink-0"
               >
                 <option value="fast">Rápido</option>
                 <option value="balanced">Equilibrado</option>
@@ -1095,10 +1060,10 @@ export function AssistantView({
                 onChange={(e) => setActiveSpecialistId(e.target.value)}
                 aria-label="Especialista"
                 title="Escolher modo especialista"
-                className={`h-8 max-w-[140px] sm:max-w-[175px] px-2 text-xs font-medium border rounded-lg focus:outline-none focus:border-[#0f766e] shrink-0 ${
+                className={`h-8 max-w-[140px] sm:max-w-[175px] px-2 text-xs font-medium border rounded-lg focus:outline-none focus:border-[#8a6100] shrink-0 ${
                   activeSpecialistId !== 'geral'
-                    ? 'border-[#0f766e]/40 bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                    : 'text-[#526071] dark:text-[#cbd5e1] bg-[#f7f8fa] dark:bg-[#0b1120] border-[#e5e8ef] dark:border-[#1f2937]'
+                    ? 'border-[#8a6100]/40 bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                    : 'text-[#526071] dark:text-[#cbd5e1] bg-[#f7f8fa] dark:bg-[#160305] border-[#e5e8ef] dark:border-[#46161c]'
                 }`}
               >
                 {BUILT_IN_SPECIALISTS.map((spec) => (
@@ -1119,7 +1084,7 @@ export function AssistantView({
                 type="button"
                 onClick={onStopStreaming}
                 aria-label="Parar resposta"
-                className="w-9 h-9 rounded-lg bg-[#0f172a] dark:bg-[#334155] text-white flex items-center justify-center hover:bg-[#1e293b] transition-colors shrink-0"
+                className="w-9 h-9 rounded-lg bg-[#0f172a] dark:bg-[#334155] text-white flex items-center justify-center hover:bg-[#371015] transition-colors shrink-0"
               >
                 <Square className="w-3.5 h-3.5 fill-current" />
               </button>
@@ -1128,7 +1093,7 @@ export function AssistantView({
                 type="submit"
                 disabled={!input.trim() && !attachment}
                 aria-label="Enviar mensagem"
-                className="w-9 h-9 rounded-lg bg-[#0f766e] text-white flex items-center justify-center hover:bg-[#0d5f59] disabled:opacity-35 transition-colors shrink-0"
+                className="w-9 h-9 rounded-lg bg-[#8a6100] text-white flex items-center justify-center hover:bg-[#6f4e00] disabled:opacity-35 transition-colors shrink-0"
               >
                 <ArrowUp className="w-4 h-4" />
               </button>

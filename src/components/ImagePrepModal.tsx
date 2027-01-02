@@ -127,14 +127,14 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
       aria-label="Preparar foto para leitura da IA"
       className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
     >
-      <div className="w-full max-w-2xl max-h-[92dvh] bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl flex flex-col overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#e5e8ef] dark:border-[#1f2937] flex items-center justify-between gap-3">
+      <div className="w-full max-w-2xl max-h-[92dvh] bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl flex flex-col overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#e5e8ef] dark:border-[#46161c] flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h2 className="font-display text-sm sm:text-base font-semibold text-[#0f172a] dark:text-[#f1f5f9] flex items-center gap-2">
-              <ScanText className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+              <ScanText className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
               Preparar foto para leitura
             </h2>
-            <p className="text-[11px] text-[#526071] dark:text-[#94a3b8]">
+            <p className="text-[11px] text-[#526071] dark:text-[#bfa3a5]">
               Arraste sobre a foto para recortar apenas a questão ou fórmula desejada.
             </p>
           </div>
@@ -142,13 +142,13 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
             type="button"
             onClick={onClose}
             aria-label="Fechar"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#526071] dark:text-[#94a3b8] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] shrink-0"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#526071] dark:text-[#bfa3a5] hover:bg-[#f7f8fa] dark:hover:bg-[#371015] shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-auto p-3.5 sm:p-4 bg-[#f1f3f6] dark:bg-[#0b1120] flex items-center justify-center">
+        <div className="flex-1 min-h-0 overflow-auto p-3.5 sm:p-4 bg-[#f1f3f6] dark:bg-[#160305] flex items-center justify-center">
           <div
             ref={imgBoxRef}
             onPointerDown={handlePointerDown}
@@ -165,7 +165,7 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
             {isCropped && (
               <>
                 <div
-                  className="pointer-events-none absolute border-2 border-[#0f766e] dark:border-[#2dd4bf] shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]"
+                  className="pointer-events-none absolute border-2 border-[#8a6100] dark:border-[#e0a92e] shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]"
                   style={{
                     left: `${crop.x * 100}%`,
                     top: `${crop.y * 100}%`,
@@ -178,7 +178,7 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
           </div>
         </div>
 
-        <div className="px-4 py-3 border-t border-[#e5e8ef] dark:border-[#1f2937] space-y-3 bg-white dark:bg-[#111827]">
+        <div className="px-4 py-3 border-t border-[#e5e8ef] dark:border-[#46161c] space-y-3 bg-white dark:bg-[#220609]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
@@ -194,8 +194,8 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
                   onClick={() => setScanMode(opt.id)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                     scanMode === opt.id
-                      ? 'border-[#0f766e] bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                      : 'border-[#e5e8ef] dark:border-[#334155] text-[#526071] dark:text-[#cbd5e1] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]'
+                      ? 'border-[#8a6100] bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                      : 'border-[#e5e8ef] dark:border-[#334155] text-[#526071] dark:text-[#cbd5e1] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]'
                   }`}
                 >
                   {opt.id === 'scan' && <Sparkles className="w-3 h-3" />}
@@ -210,7 +210,7 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
                 onClick={() => rotateBy(-90)}
                 title="Girar 90° à esquerda"
                 aria-label="Girar à esquerda"
-                className="w-8 h-8 rounded-lg border border-[#e5e8ef] dark:border-[#334155] flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]"
+                className="w-8 h-8 rounded-lg border border-[#e5e8ef] dark:border-[#334155] flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -219,7 +219,7 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
                 onClick={() => rotateBy(90)}
                 title="Girar 90° à direita"
                 aria-label="Girar à direita"
-                className="w-8 h-8 rounded-lg border border-[#e5e8ef] dark:border-[#334155] flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]"
+                className="w-8 h-8 rounded-lg border border-[#e5e8ef] dark:border-[#334155] flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]"
               >
                 <RotateCw className="w-3.5 h-3.5" />
               </button>
@@ -227,7 +227,7 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
                 <button
                   type="button"
                   onClick={() => setCrop(FULL_CROP)}
-                  className="inline-flex items-center gap-1 px-2.5 h-8 text-xs font-medium text-[#526071] dark:text-[#cbd5e1] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]"
+                  className="inline-flex items-center gap-1 px-2.5 h-8 text-xs font-medium text-[#526071] dark:text-[#cbd5e1] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015]"
                 >
                   <Crop className="w-3.5 h-3.5" />
                   Inteira
@@ -256,7 +256,7 @@ export function ImagePrepModal({ attachment, onApply, onClose }: ImagePrepModalP
                 type="button"
                 disabled={processing}
                 onClick={() => void handleConfirm()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] disabled:opacity-50"
               >
                 <Check className="w-3.5 h-3.5" />
                 {processing ? 'Aplicando...' : 'Usar foto'}

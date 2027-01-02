@@ -183,7 +183,7 @@ export function DictationView({
           <button
             type="button"
             onClick={startNew}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] border border-[#e5e8ef] dark:border-[#334155] bg-white dark:bg-[#111827] rounded-lg hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] border border-[#e5e8ef] dark:border-[#334155] bg-white dark:bg-[#220609] rounded-lg hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Novo texto
@@ -191,18 +191,18 @@ export function DictationView({
         </div>
 
         {notes.length === 0 ? (
-          <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-5 sm:p-6 text-sm text-[#526071] dark:text-[#94a3b8] leading-relaxed">
+          <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-5 sm:p-6 text-sm text-[#526071] dark:text-[#bfa3a5] leading-relaxed">
             Seus ditados, rascunhos de e-mail e textos aparecerão aqui assim que você salvar.
           </div>
         ) : (
-          <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl divide-y divide-[#e5e8ef] dark:divide-[#1f2937] max-h-[280px] lg:max-h-[540px] overflow-y-auto">
+          <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl divide-y divide-[#e5e8ef] dark:divide-[#46161c] max-h-[280px] lg:max-h-[540px] overflow-y-auto">
             {notes.map((n) => (
               <div
                 key={n.id}
                 className={`p-4 flex items-start justify-between gap-2 transition-colors ${
                   selectedId === n.id
-                    ? 'bg-[#ecf7f5]/70 dark:bg-[#0f766e]/20'
-                    : 'hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]/50'
+                    ? 'bg-[#fbf3dc]/70 dark:bg-[#8a6100]/20'
+                    : 'hover:bg-[#f7f8fa] dark:hover:bg-[#371015]/50'
                 }`}
               >
                 <button
@@ -213,7 +213,7 @@ export function DictationView({
                   <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate">
                     {n.title}
                   </p>
-                  <p className="text-xs text-[#526071] dark:text-[#94a3b8] truncate">
+                  <p className="text-xs text-[#526071] dark:text-[#bfa3a5] truncate">
                     {NOTE_KIND_LABELS[n.kind]} · {n.content || 'Sem conteúdo'}
                   </p>
                 </button>
@@ -231,22 +231,22 @@ export function DictationView({
         )}
       </aside>
 
-      <section className="order-1 lg:order-2 lg:col-span-8 bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-6 space-y-5 min-w-0">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 pb-4 border-b border-[#e5e8ef] dark:border-[#1f2937]">
+      <section className="order-1 lg:order-2 lg:col-span-8 bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-6 space-y-5 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 pb-4 border-b border-[#e5e8ef] dark:border-[#46161c]">
           <input
             type="text"
             maxLength={BLUEPRINT_LIMITS.noteTitle}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Título do texto..."
-            className="flex-1 text-lg font-display font-semibold text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#94a3b8] dark:placeholder:text-[#64748b] bg-transparent focus:outline-none"
+            className="flex-1 text-lg font-display font-semibold text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#bfa3a5] dark:placeholder:text-[#64748b] bg-transparent focus:outline-none"
           />
 
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as NoteKind)}
             aria-label="Tipo de texto"
-            className="px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+            className="px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
           >
             <option value="ditado">Ditado</option>
             <option value="texto">Texto livre</option>
@@ -262,7 +262,7 @@ export function DictationView({
             className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
               speech.isListening
                 ? 'bg-[#dc2626] text-white hover:bg-[#b91c1c]'
-                : 'bg-[#0f766e] text-white hover:bg-[#0d5f59]'
+                : 'bg-[#8a6100] text-white hover:bg-[#6f4e00]'
             }`}
           >
             {speech.isListening ? (
@@ -282,7 +282,7 @@ export function DictationView({
             type="button"
             onClick={() => void handleSave()}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
           >
             <Save className="w-4 h-4" />
             {saving ? 'Salvando...' : 'Salvar'}
@@ -292,9 +292,9 @@ export function DictationView({
             type="button"
             onClick={() => void handleCopy()}
             disabled={!content.trim()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-[#f1f5f9] rounded-lg disabled:opacity-40 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#526071] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-[#f1f5f9] rounded-lg disabled:opacity-40 whitespace-nowrap shrink-0"
           >
-            {copied ? <Check className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" /> : <Copy className="w-4 h-4" />}
             {copied ? 'Copiado' : 'Copiar'}
           </button>
 
@@ -303,7 +303,7 @@ export function DictationView({
               href={buildWhatsAppUrl('', content)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#0f766e] dark:text-[#2dd4bf] hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 rounded-lg whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#8a6100] dark:text-[#e0a92e] hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 rounded-lg whitespace-nowrap shrink-0"
             >
               WhatsApp
               <ExternalLink className="w-3.5 h-3.5" />
@@ -314,14 +314,14 @@ export function DictationView({
         {(speech.isListening || speech.error || errorMsg || feedback) && (
           <div className="space-y-1 text-xs">
             {speech.isListening && (
-              <p className="text-[#0f766e] dark:text-[#2dd4bf]">
+              <p className="text-[#8a6100] dark:text-[#e0a92e]">
                 Captando voz em português... {speech.interimText ? `"${speech.interimText}"` : 'pode falar naturalmente.'}
               </p>
             )}
             {(speech.error || errorMsg) && (
               <p role="alert" className="text-[#dc2626] dark:text-[#f87171]">{speech.error || errorMsg}</p>
             )}
-            {feedback && <p className="text-[#0f766e] dark:text-[#2dd4bf] font-medium">{feedback}</p>}
+            {feedback && <p className="text-[#8a6100] dark:text-[#e0a92e] font-medium">{feedback}</p>}
           </div>
         )}
 
@@ -331,11 +331,11 @@ export function DictationView({
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Clique em “Ditar por voz” para transcrever enquanto você fala, ou comece a digitar seu texto aqui..."
-          className="w-full p-4 text-[15px] leading-relaxed text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#94a3b8] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-xl focus:outline-none focus:border-[#0f766e] resize-y"
+          className="w-full p-4 text-[15px] leading-relaxed text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#bfa3a5] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-xl focus:outline-none focus:border-[#8a6100] resize-y"
         />
 
         <div className="space-y-2.5 pt-1">
-          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#94a3b8]">
+          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#bfa3a5]">
             <span>Ajustar com IA</span>
             <span className="tabular-nums font-mono">{wordCount} palavras</span>
           </div>
@@ -346,7 +346,7 @@ export function DictationView({
                 type="button"
                 disabled={!content.trim() || transforming !== null}
                 onClick={() => void handleTransform(action.id)}
-                className="px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:border-[#0f766e] hover:text-[#0f766e] dark:hover:text-[#2dd4bf] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:border-[#8a6100] hover:text-[#8a6100] dark:hover:text-[#e0a92e] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
               >
                 {transforming === action.id && <><GoldStar size={14} />{' '}</>}
               {transforming === action.id ? 'Aplicando...' : action.label}

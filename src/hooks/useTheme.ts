@@ -2,18 +2,17 @@ import { useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const STORAGE_KEY = 'angola-ia-theme';
+const STORAGE_KEY = 'angola-ia-theme-v2';
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
-    if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
   } catch {
     // localStorage unavailable
   }
-  return 'light';
+  return 'dark';
 }
 
 export function useTheme() {

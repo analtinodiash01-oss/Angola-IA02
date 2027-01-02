@@ -28,15 +28,15 @@ function CodeBlock({ className, children }: CodeBlockProps) {
   }
 
   return (
-    <div className="my-3 max-w-full min-w-0 rounded-xl overflow-hidden bg-[#0f172a] dark:bg-[#020617] border border-[#1e293b] text-[#e2e8f0]">
-      <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 bg-[#1e293b]/70 dark:bg-[#0f172a] border-b border-[#334155]/60">
+    <div className="my-3 max-w-full min-w-0 rounded-xl overflow-hidden bg-[#0f172a] dark:bg-[#0f0203] border border-[#371015] text-[#e2e8f0]">
+      <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 bg-[#371015]/70 dark:bg-[#1c0507] border-b border-[#334155]/60">
         <span className="text-xs font-mono text-[#cbd5e1] truncate">{language}</span>
         <button
           type="button"
           onClick={() => void handleCopy()}
           className="inline-flex items-center gap-1.5 text-xs text-[#cbd5e1] hover:text-white transition-colors whitespace-nowrap shrink-0"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-[#5eead4]" /> : <Copy className="w-3.5 h-3.5" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-[#f0c35a]" /> : <Copy className="w-3.5 h-3.5" />}
           {copied ? 'Copiado' : 'Copiar código'}
         </button>
       </div>
@@ -71,12 +71,12 @@ export function MarkdownMessage({ content }: { content: string }) {
           ),
           p: ({ children }) => <p className="leading-[1.68]">{children}</p>,
           ul: ({ children }) => (
-            <ul className="list-disc pl-5 space-y-1.5 marker:text-[#0f766e] dark:marker:text-[#2dd4bf]">
+            <ul className="list-disc pl-5 space-y-1.5 marker:text-[#8a6100] dark:marker:text-[#e0a92e]">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal pl-5 space-y-1.5 marker:text-[#0f766e] dark:marker:text-[#2dd4bf] marker:font-medium">
+            <ol className="list-decimal pl-5 space-y-1.5 marker:text-[#8a6100] dark:marker:text-[#e0a92e] marker:font-medium">
               {children}
             </ol>
           ),
@@ -85,11 +85,11 @@ export function MarkdownMessage({ content }: { content: string }) {
             <strong className="font-semibold text-[#0f172a] dark:text-[#f8fafc]">{children}</strong>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="py-2 text-[#526071] dark:text-[#cbd5e1] italic border border-[#e5e8ef] dark:border-[#1f2937] bg-[#f7f8fa] dark:bg-[#111827] rounded-lg px-4">
+            <blockquote className="py-2 text-[#526071] dark:text-[#cbd5e1] italic border border-[#e5e8ef] dark:border-[#46161c] bg-[#f7f8fa] dark:bg-[#220609] rounded-lg px-4">
               {children}
             </blockquote>
           ),
-          hr: () => <hr className="border-[#e5e8ef] dark:border-[#1f2937] my-3" />,
+          hr: () => <hr className="border-[#e5e8ef] dark:border-[#46161c] my-3" />,
           a: ({ href, children }) => {
             const safe = sanitizeSafeUrl(href);
             if (!safe) return <span>{children}</span>;
@@ -98,21 +98,21 @@ export function MarkdownMessage({ content }: { content: string }) {
                 href={safe}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0f766e] dark:text-[#2dd4bf] underline underline-offset-2 hover:text-[#0d5f59] dark:hover:text-[#5eead4]"
+                className="text-[#8a6100] dark:text-[#e0a92e] underline underline-offset-2 hover:text-[#6f4e00] dark:hover:text-[#f0c35a]"
               >
                 {children}
               </a>
             );
           },
           table: ({ children }) => (
-            <div className="my-3 max-w-full overflow-x-auto border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl">
+            <div className="my-3 max-w-full overflow-x-auto border border-[#e5e8ef] dark:border-[#46161c] rounded-xl">
               <table className="w-full text-xs sm:text-sm text-left border-collapse">
                 {children}
               </table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-[#f7f8fa] dark:bg-[#111827] border-b border-[#e5e8ef] dark:border-[#1f2937]">
+            <thead className="bg-[#f7f8fa] dark:bg-[#220609] border-b border-[#e5e8ef] dark:border-[#46161c]">
               {children}
             </thead>
           ),
@@ -122,7 +122,7 @@ export function MarkdownMessage({ content }: { content: string }) {
             </th>
           ),
           td: ({ children }) => (
-            <td className="px-3.5 py-2.5 border-t border-[#e5e8ef] dark:border-[#1f2937] text-[#334155] dark:text-[#cbd5e1]">
+            <td className="px-3.5 py-2.5 border-t border-[#e5e8ef] dark:border-[#46161c] text-[#334155] dark:text-[#cbd5e1]">
               {children}
             </td>
           ),
@@ -132,7 +132,7 @@ export function MarkdownMessage({ content }: { content: string }) {
               return <CodeBlock className={className}>{children}</CodeBlock>;
             }
             return (
-              <code className="px-1.5 py-0.5 text-[13px] font-mono bg-[#eef2f6] dark:bg-[#1e293b] text-[#0f172a] dark:text-[#e2e8f0] rounded-md">
+              <code className="px-1.5 py-0.5 text-[13px] font-mono bg-[#eef2f6] dark:bg-[#371015] text-[#0f172a] dark:text-[#e2e8f0] rounded-md">
                 {children}
               </code>
             );

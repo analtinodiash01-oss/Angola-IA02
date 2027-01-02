@@ -259,7 +259,7 @@ export function ImageStudioView({
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Palette className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+            <Palette className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
             <h2 className="font-display text-base sm:text-lg font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
               Modelos de imagem
             </h2>
@@ -267,7 +267,7 @@ export function ImageStudioView({
           <button
             type="button"
             onClick={() => setShowSaveModel((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] bg-[#ecf7f5] dark:bg-[#0f766e]/20 rounded-lg hover:opacity-90 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] bg-[#fbf3dc] dark:bg-[#8a6100]/20 rounded-lg hover:opacity-90 whitespace-nowrap"
           >
             <BookmarkPlus className="w-3.5 h-3.5" />
             Criar meu modelo
@@ -277,7 +277,7 @@ export function ImageStudioView({
         {showSaveModel && (
           <form
             onSubmit={handleSaveModel}
-            className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl p-3.5 flex flex-col sm:flex-row gap-2"
+            className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-xl p-3.5 flex flex-col sm:flex-row gap-2"
           >
             <input
               type="text"
@@ -286,12 +286,12 @@ export function ImageStudioView({
               value={newModelName}
               onChange={(e) => setNewModelName(e.target.value)}
               placeholder="Nome do modelo (ex: Flyer da Loja, Capa de Aula...)"
-              className="flex-1 min-w-0 px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+              className="flex-1 min-w-0 px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
             />
             <button
               type="submit"
               disabled={!newModelName.trim() || customTemplates.length >= 12}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-45 whitespace-nowrap"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] disabled:opacity-45 whitespace-nowrap"
             >
               Salvar modelo atual
             </button>
@@ -306,8 +306,8 @@ export function ImageStudioView({
                 key={tpl.id}
                 className={`group shrink-0 flex items-center gap-1.5 rounded-xl border px-3 py-2 transition-colors ${
                   active
-                    ? 'border-[#0f766e] bg-[#ecf7f5] dark:bg-[#0f766e]/20'
-                    : 'border-[#e5e8ef] dark:border-[#1f2937] bg-white dark:bg-[#111827] hover:border-[#0f766e]/50'
+                    ? 'border-[#8a6100] bg-[#fbf3dc] dark:bg-[#8a6100]/20'
+                    : 'border-[#e5e8ef] dark:border-[#46161c] bg-white dark:bg-[#220609] hover:border-[#8a6100]/50'
                 }`}
               >
                 <button
@@ -318,13 +318,13 @@ export function ImageStudioView({
                   <span
                     className={`block text-xs font-semibold whitespace-nowrap ${
                       active
-                        ? 'text-[#0f766e] dark:text-[#2dd4bf]'
+                        ? 'text-[#8a6100] dark:text-[#e0a92e]'
                         : 'text-[#0f172a] dark:text-[#f1f5f9]'
                     }`}
                   >
                     {tpl.isCustom ? `★ ${tpl.name}` : tpl.name}
                   </span>
-                  <span className="block text-[11px] text-[#526071] dark:text-[#94a3b8] whitespace-nowrap">
+                  <span className="block text-[11px] text-[#526071] dark:text-[#bfa3a5] whitespace-nowrap">
                     {tpl.aspectRatio} · {tpl.style}
                   </span>
                 </button>
@@ -348,7 +348,7 @@ export function ImageStudioView({
         {/* Controls Column */}
         <form
           onSubmit={handleGenerate}
-          className="lg:col-span-5 bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-5 space-y-4"
+          className="lg:col-span-5 bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-5 space-y-4"
         >
           <label className="block space-y-1.5">
             <span className="text-xs font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
@@ -361,13 +361,13 @@ export function ImageStudioView({
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Ex: Banner moderno para curso de Programação em Python em Luanda, com elementos geométricos de código e laptop..."
-              className="w-full px-3 py-2.5 text-sm text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#94a3b8] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e] resize-y"
+              className="w-full px-3 py-2.5 text-sm text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#bfa3a5] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100] resize-y"
             />
           </label>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-[#526071] dark:text-[#94a3b8]">
+              <span className="text-xs font-medium text-[#526071] dark:text-[#bfa3a5]">
                 Título na arte (opcional)
               </span>
               <input
@@ -376,11 +376,11 @@ export function ImageStudioView({
                 value={headline}
                 onChange={(e) => setHeadline(e.target.value)}
                 placeholder="Ex: Curso Python 2026"
-                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
               />
             </label>
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-[#526071] dark:text-[#94a3b8]">
+              <span className="text-xs font-medium text-[#526071] dark:text-[#bfa3a5]">
                 Subtítulo (opcional)
               </span>
               <input
@@ -389,20 +389,20 @@ export function ImageStudioView({
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="Ex: Inscrições abertas"
-                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
               />
             </label>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-[#526071] dark:text-[#94a3b8]">
+              <span className="text-xs font-medium text-[#526071] dark:text-[#bfa3a5]">
                 Proporção
               </span>
               <select
                 value={aspectRatio}
                 onChange={(e) => setAspectRatio(e.target.value as ImageAspectRatio)}
-                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
               >
                 {IMAGE_ASPECT_RATIOS.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -412,13 +412,13 @@ export function ImageStudioView({
               </select>
             </label>
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-[#526071] dark:text-[#94a3b8]">
+              <span className="text-xs font-medium text-[#526071] dark:text-[#bfa3a5]">
                 Estilo visual
               </span>
               <select
                 value={style}
                 onChange={(e) => setStyle(e.target.value)}
-                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
               >
                 {IMAGE_STYLES.map((s) => (
                   <option key={s} value={s}>
@@ -430,7 +430,7 @@ export function ImageStudioView({
           </div>
 
           <div className="space-y-1.5">
-            <span className="block text-xs font-medium text-[#526071] dark:text-[#94a3b8]">
+            <span className="block text-xs font-medium text-[#526071] dark:text-[#bfa3a5]">
               Paleta de cores
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -443,8 +443,8 @@ export function ImageStudioView({
                     onClick={() => setPaletteId(pal.id)}
                     className={`flex flex-col gap-1.5 p-2 rounded-lg border text-left transition-colors ${
                       active
-                        ? 'border-[#0f766e] bg-[#ecf7f5] dark:bg-[#0f766e]/20'
-                        : 'border-[#e5e8ef] dark:border-[#334155] hover:border-[#0f766e]/50'
+                        ? 'border-[#8a6100] bg-[#fbf3dc] dark:bg-[#8a6100]/20'
+                        : 'border-[#e5e8ef] dark:border-[#334155] hover:border-[#8a6100]/50'
                     }`}
                   >
                     <div className="flex gap-1">
@@ -474,7 +474,7 @@ export function ImageStudioView({
           <button
             type="submit"
             disabled={generating || !prompt.trim()}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0f766e] rounded-xl hover:bg-[#0d5f59] disabled:opacity-50 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#8a6100] rounded-xl hover:bg-[#6f4e00] disabled:opacity-50 transition-colors"
           >
             {generating ? (
               <>
@@ -496,10 +496,10 @@ export function ImageStudioView({
 
         {/* Preview Column */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-5 space-y-4">
-            <div className="min-h-[280px] sm:min-h-[380px] max-h-[60dvh] flex items-center justify-center bg-[#f1f3f6] dark:bg-[#0b1120] rounded-xl overflow-hidden p-4">
+          <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="min-h-[280px] sm:min-h-[380px] max-h-[60dvh] flex items-center justify-center bg-[#f1f3f6] dark:bg-[#160305] rounded-xl overflow-hidden p-4">
               {generating ? (
-                <div className="flex flex-col items-center gap-2.5 text-[#526071] dark:text-[#94a3b8]">
+                <div className="flex flex-col items-center gap-2.5 text-[#526071] dark:text-[#bfa3a5]">
                   <GoldStar size={32} />
                   <p className="text-sm font-medium">Desenhando sua arte com Angola IA...</p>
                 </div>
@@ -511,13 +511,13 @@ export function ImageStudioView({
                 />
               ) : (
                 <div className="text-center space-y-2 max-w-sm">
-                  <div className="w-12 h-12 mx-auto rounded-xl bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf] flex items-center justify-center">
+                  <div className="w-12 h-12 mx-auto rounded-xl bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e] flex items-center justify-center">
                     <ImageIcon className="w-6 h-6" />
                   </div>
                   <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
                     Escolha um modelo ou descreva sua imagem
                   </p>
-                  <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+                  <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
                     As artes criadas aparecem aqui prontas para baixar em PNG, JPG ou SVG e editar no Editor de Fotos.
                   </p>
                 </div>
@@ -525,12 +525,12 @@ export function ImageStudioView({
             </div>
 
             {activeArt && (
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#e5e8ef] dark:border-[#1f2937]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#e5e8ef] dark:border-[#46161c]">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#0f172a] dark:text-[#f1f5f9] truncate max-w-[260px]">
                     {activeArt.title}
                   </p>
-                  <p className="text-[11px] text-[#526071] dark:text-[#94a3b8] tabular-nums">
+                  <p className="text-[11px] text-[#526071] dark:text-[#bfa3a5] tabular-nums">
                     {activeArt.width}×{activeArt.height}px · {activeArt.style}
                   </p>
                 </div>
@@ -540,7 +540,7 @@ export function ImageStudioView({
                     type="button"
                     disabled={Boolean(exporting)}
                     onClick={() => void handleExport('png')}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-50"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] disabled:opacity-50"
                   >
                     <Download className="w-3.5 h-3.5" />
                     PNG
@@ -549,7 +549,7 @@ export function ImageStudioView({
                     type="button"
                     disabled={Boolean(exporting)}
                     onClick={() => void handleExport('jpeg')}
-                    className="px-2.5 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] disabled:opacity-50"
+                    className="px-2.5 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015] disabled:opacity-50"
                   >
                     JPG
                   </button>
@@ -557,7 +557,7 @@ export function ImageStudioView({
                     type="button"
                     disabled={Boolean(exporting)}
                     onClick={() => void handleExport('svg')}
-                    className="px-2.5 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] disabled:opacity-50"
+                    className="px-2.5 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015] disabled:opacity-50"
                   >
                     SVG
                   </button>
@@ -566,7 +566,7 @@ export function ImageStudioView({
                       type="button"
                       disabled={Boolean(exporting)}
                       onClick={() => void handleSendEditor()}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] border border-[#0f766e]/30 rounded-lg hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] border border-[#8a6100]/30 rounded-lg hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 disabled:opacity-50"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
                       Editar
@@ -577,7 +577,7 @@ export function ImageStudioView({
                       type="button"
                       disabled={Boolean(exporting)}
                       onClick={() => void handleSendChat()}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] border border-[#0f766e]/30 rounded-lg hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] border border-[#8a6100]/30 rounded-lg hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 disabled:opacity-50"
                     >
                       <Send className="w-3.5 h-3.5" />
                       Chat
@@ -590,9 +590,9 @@ export function ImageStudioView({
 
           {/* Local Gallery */}
           {gallery.length > 0 && (
-            <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 space-y-3">
+            <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold text-[#526071] dark:text-[#94a3b8]">
+                <h3 className="text-xs font-semibold text-[#526071] dark:text-[#bfa3a5]">
                   Artes recentes ({gallery.length})
                 </h3>
                 <button
@@ -614,8 +614,8 @@ export function ImageStudioView({
                     onClick={() => setActiveArt(item)}
                     className={`rounded-lg overflow-hidden border p-1 bg-white transition-all ${
                       activeArt?.id === item.id
-                        ? 'border-[#0f766e] ring-2 ring-[#0f766e]/25'
-                        : 'border-[#e5e8ef] dark:border-[#334155] hover:border-[#0f766e]/60'
+                        ? 'border-[#8a6100] ring-2 ring-[#8a6100]/25'
+                        : 'border-[#e5e8ef] dark:border-[#334155] hover:border-[#8a6100]/60'
                     }`}
                   >
                     <img

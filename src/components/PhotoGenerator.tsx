@@ -28,7 +28,7 @@ export function PhotoGenerator() {
   }
 
   return (
-    <section className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 space-y-3">
+    <section className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 space-y-3">
       <h2 className="font-display text-base font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
         Foto realista
       </h2>
@@ -38,13 +38,13 @@ export function PhotoGenerator() {
         maxLength={600}
         rows={3}
         placeholder="Ex.: pôr do sol na Baía de Luanda, fotografia realista"
-        className="w-full px-3 py-2.5 text-sm rounded-lg bg-[#f7f8fa] dark:bg-[#0b1120] text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155]"
+        className="w-full px-3 py-2.5 text-sm rounded-lg bg-[#f7f8fa] dark:bg-[#160305] text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155]"
       />
       <button
         type="button"
         disabled={loading || !prompt.trim()}
         onClick={() => void generate()}
-        className="px-4 py-2 text-sm font-semibold text-white bg-[#0f766e] rounded-lg disabled:opacity-45"
+        className="px-4 py-2 text-sm font-semibold text-white bg-[#8a6100] rounded-lg disabled:opacity-45"
       >
         {loading && <><GoldStar size={14} />{' '}</>}
               {loading ? 'A criar…' : 'Criar foto'}
@@ -53,7 +53,7 @@ export function PhotoGenerator() {
       {image && (
         <div className="space-y-2">
           <img src={image} alt="Imagem criada por IA" className="w-full max-w-md rounded-xl" />
-          <a href={image} download="angola-ia.jpg" className="inline-block text-sm underline text-[#0f766e] dark:text-[#2dd4bf]">
+          <a href={image} download="angola-ia.jpg" className="inline-block text-sm underline text-[#8a6100] dark:text-[#e0a92e]">
             Descarregar
           </a>
         </div>

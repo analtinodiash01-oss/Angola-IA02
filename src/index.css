@@ -10,9 +10,9 @@
   --color-line: #e5e8ef;
   --color-ink: #0f172a;
   --color-muted: #526071;
-  --color-accent: #0f766e;
-  --color-accent-hover: #0d5f59;
-  --color-accent-soft: #ecf7f5;
+  --color-accent: #8a6100;
+  --color-accent-hover: #6f4e00;
+  --color-accent-soft: #fbf3dc;
 }
 
 @layer base {
@@ -32,7 +32,7 @@
 
   html.dark,
   html.dark body {
-    background-color: #0b1120;
+    background-color: #160305;
     color: #f1f5f9;
   }
 
@@ -127,3 +127,10 @@
     transition: none;
   }
 }
+
+.brand-name { font-weight: 800; white-space: nowrap; }
+.brand-0 { color: #d4141c; }
+.brand-1 { color: #000; text-shadow: -1px 0 #f4c430, 1px 0 #f4c430, 0 -1px #f4c430, 0 1px #f4c430; }
+.brand-2 { color: #b58900; }
+.dark .brand-0 { color: #ff3b3f; }
+.dark .brand-2 { color: #f9d616; }

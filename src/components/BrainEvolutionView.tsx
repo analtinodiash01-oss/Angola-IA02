@@ -151,97 +151,97 @@ export function BrainEvolutionView({
     <div className="max-w-[1120px] mx-auto px-3.5 sm:px-6 py-5 sm:py-8 space-y-6 sm:space-y-8">
       {/* 1. Real Progress & Gamification */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#94a3b8]">
+        <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#bfa3a5]">
             <span>Nível atual</span>
-            <Trophy className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+            <Trophy className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
           </div>
           <p className="font-display text-xl sm:text-2xl font-bold text-[#0f172a] dark:text-[#f1f5f9] tabular-nums">
             Nv. {level.level} · {level.title}
           </p>
-          <div className="h-1.5 w-full bg-[#e5e8ef] dark:bg-[#1f2937] rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-[#e5e8ef] dark:bg-[#46161c] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#0f766e] dark:bg-[#2dd4bf] transition-all"
+              className="h-full bg-[#8a6100] dark:bg-[#e0a92e] transition-all"
               style={{ width: `${level.progressPercent}%` }}
             />
           </div>
-          <p className="text-[11px] text-[#526071] dark:text-[#94a3b8] tabular-nums">
+          <p className="text-[11px] text-[#526071] dark:text-[#bfa3a5] tabular-nums">
             {level.currentXp} XP {level.nextLevelXp > level.currentXp ? `/ ${level.nextLevelXp} XP` : '(máximo)'}
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#94a3b8]">
+        <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#bfa3a5]">
             <span>Ofensiva diária</span>
             <Flame className="w-4 h-4 text-[#ea580c] dark:text-[#fb923c]" />
           </div>
           <p className="font-display text-xl sm:text-2xl font-bold text-[#0f172a] dark:text-[#f1f5f9] tabular-nums">
             {profile.streakDays} {profile.streakDays === 1 ? 'dia' : 'dias'}
           </p>
-          <p className="text-[11px] text-[#526071] dark:text-[#94a3b8]">
+          <p className="text-[11px] text-[#526071] dark:text-[#bfa3a5]">
             {profile.lastActiveDate === todayIso
               ? 'Ativo hoje — continue firme!'
               : 'Envie uma mensagem para manter o ritmo.'}
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#94a3b8]">
+        <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#bfa3a5]">
             <span>Domínio de estudos</span>
-            <BookOpen className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+            <BookOpen className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
           </div>
           <p className="font-display text-xl sm:text-2xl font-bold text-[#0f172a] dark:text-[#f1f5f9] tabular-nums">
             {masteryPercent}%
           </p>
-          <p className="text-[11px] text-[#526071] dark:text-[#94a3b8] tabular-nums">
+          <p className="text-[11px] text-[#526071] dark:text-[#bfa3a5] tabular-nums">
             {masteredCards}/{totalCards} cartões dominados
           </p>
         </div>
 
-        <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#94a3b8]">
+        <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-5 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#526071] dark:text-[#bfa3a5]">
             <span>Sessões registradas</span>
-            <Target className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+            <Target className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
           </div>
           <p className="font-display text-xl sm:text-2xl font-bold text-[#0f172a] dark:text-[#f1f5f9] tabular-nums">
             {profile.totalSessions}
           </p>
-          <p className="text-[11px] text-[#526071] dark:text-[#94a3b8] tabular-nums">
+          <p className="text-[11px] text-[#526071] dark:text-[#bfa3a5] tabular-nums">
             Meta semanal: {profile.weeklyGoal} sessões
           </p>
         </div>
       </section>
 
       {/* 2. Proactive Briefing / Smart Alerts */}
-      <section className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-5 sm:p-6 space-y-4">
+      <section className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+          <AlertCircle className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
           <h2 className="font-display text-base sm:text-lg font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
             Resumo inteligente do seu dia
           </h2>
         </div>
 
         {overdueOrToday.length === 0 && highPriority.length === 0 && decksToReview.length === 0 ? (
-          <p className="text-sm text-[#526071] dark:text-[#94a3b8]">
+          <p className="text-sm text-[#526071] dark:text-[#bfa3a5]">
             Tudo em dia! Crie um novo estudo ou teste o modo <strong>Professor Avaliador (0–20)</strong> para continuar evoluindo.
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {(overdueOrToday.length > 0 || highPriority.length > 0) && (
-              <div className="border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl p-4 flex items-center justify-between gap-3">
+              <div className="border border-[#e5e8ef] dark:border-[#46161c] rounded-xl p-4 flex items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
                   <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] flex items-center gap-1.5">
                     <CheckSquare className="w-4 h-4 text-[#ea580c]" />
                     Tarefas em foco ({overdueOrToday.length || highPriority.length})
                   </p>
-                  <p className="text-xs text-[#526071] dark:text-[#94a3b8] truncate">
+                  <p className="text-xs text-[#526071] dark:text-[#bfa3a5] truncate">
                     {(overdueOrToday[0] ?? highPriority[0])?.title}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate('tasks')}
-                  className="px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] bg-[#ecf7f5] dark:bg-[#0f766e]/20 rounded-lg hover:opacity-90 shrink-0"
+                  className="px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] bg-[#fbf3dc] dark:bg-[#8a6100]/20 rounded-lg hover:opacity-90 shrink-0"
                 >
                   Ver
                 </button>
@@ -249,20 +249,20 @@ export function BrainEvolutionView({
             )}
 
             {decksToReview.length > 0 && (
-              <div className="border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl p-4 flex items-center justify-between gap-3">
+              <div className="border border-[#e5e8ef] dark:border-[#46161c] rounded-xl p-4 flex items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
                   <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9] flex items-center gap-1.5">
-                    <BookOpen className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+                    <BookOpen className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
                     Revisão sugerida
                   </p>
-                  <p className="text-xs text-[#526071] dark:text-[#94a3b8] truncate">
+                  <p className="text-xs text-[#526071] dark:text-[#bfa3a5] truncate">
                     {decksToReview[0].topic} ({decksToReview[0].masteredCount}/{decksToReview[0].flashcards.length} dominados)
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onOpenDeck(decksToReview[0].id)}
-                  className="px-3 py-1.5 text-xs font-medium text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] shrink-0"
+                  className="px-3 py-1.5 text-xs font-medium text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] shrink-0"
                 >
                   Revisar
                 </button>
@@ -276,15 +276,15 @@ export function BrainEvolutionView({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form
           onSubmit={handleSaveBrain}
-          className="lg:col-span-7 bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-5 sm:p-6 space-y-4"
+          className="lg:col-span-7 bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-5 sm:p-6 space-y-4"
         >
           <div className="flex items-center gap-2">
-            <Brain className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+            <Brain className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
             <h2 className="font-display text-base sm:text-lg font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
               Cérebro Pessoal (Memória da IA)
             </h2>
           </div>
-          <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+          <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
             Tudo o que você salvar aqui acompanha a Angola IA automaticamente em todas as conversas.
           </p>
 
@@ -297,7 +297,7 @@ export function BrainEvolutionView({
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Ex: Estudante de Engenharia Informática em Luanda"
-                className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
               />
             </label>
 
@@ -309,7 +309,7 @@ export function BrainEvolutionView({
                 value={goals}
                 onChange={(e) => setGoals(e.target.value)}
                 placeholder="Ex: Passar nos exames finais com média 16+, dominar TypeScript e lançar meu app."
-                className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e] resize-none"
+                className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100] resize-none"
               />
             </label>
 
@@ -321,7 +321,7 @@ export function BrainEvolutionView({
                 value={projects}
                 onChange={(e) => setProjects(e.target.value)}
                 placeholder="Ex: TCC sobre segurança de dados, site de portfólio..."
-                className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e] resize-none"
+                className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100] resize-none"
               />
             </label>
 
@@ -331,7 +331,7 @@ export function BrainEvolutionView({
                 <select
                   value={style}
                   onChange={(e) => setStyle(e.target.value as PreferredStyle)}
-                  className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                  className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
                 >
                   {(Object.keys(STYLE_LABELS) as PreferredStyle[]).map((k) => (
                     <option key={k} value={k}>
@@ -349,7 +349,7 @@ export function BrainEvolutionView({
                   max={50}
                   value={weeklyGoal}
                   onChange={(e) => setWeeklyGoal(Number(e.target.value))}
-                  className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                  className="w-full px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
                 />
               </label>
             </div>
@@ -359,24 +359,24 @@ export function BrainEvolutionView({
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-50 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] disabled:opacity-50 transition-colors"
             >
               {saving ? 'Salvando...' : 'Salvar memória'}
             </button>
             {savedNotice && (
-              <span className="text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf]">
+              <span className="text-xs font-medium text-[#8a6100] dark:text-[#e0a92e]">
                 Memória atualizada!
               </span>
             )}
           </div>
         </form>
 
-        <div className="lg:col-span-5 bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="lg:col-span-5 bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="space-y-0.5">
             <h3 className="font-display text-base font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
               Fatos memorizados ({profile.memoryNotes.length}/20)
             </h3>
-            <p className="text-xs text-[#526071] dark:text-[#94a3b8]">
+            <p className="text-xs text-[#526071] dark:text-[#bfa3a5]">
               No chat você também pode dizer: &ldquo;lembra que...&rdquo;
             </p>
           </div>
@@ -388,13 +388,13 @@ export function BrainEvolutionView({
               value={newFact}
               onChange={(e) => setNewFact(e.target.value)}
               placeholder="Adicionar preferência ou fato..."
-              className="flex-1 min-w-0 px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+              className="flex-1 min-w-0 px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
             />
             <button
               type="submit"
               disabled={!newFact.trim() || profile.memoryNotes.length >= 20}
               aria-label="Adicionar memória"
-              className="px-3 py-2 bg-[#0f766e] text-white rounded-lg hover:bg-[#0d5f59] disabled:opacity-40 shrink-0"
+              className="px-3 py-2 bg-[#8a6100] text-white rounded-lg hover:bg-[#6f4e00] disabled:opacity-40 shrink-0"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -405,7 +405,7 @@ export function BrainEvolutionView({
               Nenhum fato salvo ainda.
             </p>
           ) : (
-            <ul className="divide-y divide-[#e5e8ef] dark:divide-[#1f2937] max-h-72 overflow-y-auto">
+            <ul className="divide-y divide-[#e5e8ef] dark:divide-[#46161c] max-h-72 overflow-y-auto">
               {profile.memoryNotes.map((fact, idx) => (
                 <li key={`${fact}-${idx}`} className="py-2.5 flex items-start justify-between gap-2">
                   <span className="text-xs text-[#0f172a] dark:text-[#e2e8f0] leading-relaxed min-w-0 break-words">
@@ -427,9 +427,9 @@ export function BrainEvolutionView({
       </section>
 
       {/* 4. Specialists (1-click modes + custom) */}
-      <section className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-5 sm:p-6 space-y-5">
+      <section className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf]" />
+          <Sparkles className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e]" />
           <h2 className="font-display text-base sm:text-lg font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
             Especialistas em 1 clique
           </h2>
@@ -439,18 +439,18 @@ export function BrainEvolutionView({
           {BUILT_IN_SPECIALISTS.map((spec) => (
             <div
               key={spec.id}
-              className="border border-[#e5e8ef] dark:border-[#1f2937] rounded-xl p-4 flex flex-col justify-between gap-3"
+              className="border border-[#e5e8ef] dark:border-[#46161c] rounded-xl p-4 flex flex-col justify-between gap-3"
             >
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">{spec.name}</p>
-                <p className="text-xs text-[#526071] dark:text-[#94a3b8] leading-relaxed">
+                <p className="text-xs text-[#526071] dark:text-[#bfa3a5] leading-relaxed">
                   {spec.description}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onSelectSpecialistForChat(spec.id)}
-                className="self-start px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] bg-[#ecf7f5] dark:bg-[#0f766e]/20 rounded-lg hover:opacity-90"
+                className="self-start px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] bg-[#fbf3dc] dark:bg-[#8a6100]/20 rounded-lg hover:opacity-90"
               >
                 Usar no chat
               </button>
@@ -460,7 +460,7 @@ export function BrainEvolutionView({
           {profile.customSpecialists.map((spec) => (
             <div
               key={spec.id}
-              className="border border-[#0f766e]/30 dark:border-[#2dd4bf]/30 rounded-xl p-4 flex flex-col justify-between gap-3"
+              className="border border-[#8a6100]/30 dark:border-[#e0a92e]/30 rounded-xl p-4 flex flex-col justify-between gap-3"
             >
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
@@ -476,14 +476,14 @@ export function BrainEvolutionView({
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs text-[#526071] dark:text-[#94a3b8] line-clamp-2">
+                <p className="text-xs text-[#526071] dark:text-[#bfa3a5] line-clamp-2">
                   {spec.instruction}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onSelectSpecialistForChat(spec.id)}
-                className="self-start px-3 py-1.5 text-xs font-medium text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59]"
+                className="self-start px-3 py-1.5 text-xs font-medium text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00]"
               >
                 Usar no chat
               </button>
@@ -493,7 +493,7 @@ export function BrainEvolutionView({
 
         <form
           onSubmit={handleAddCustomSpecialist}
-          className="border-t border-[#e5e8ef] dark:border-[#1f2937] pt-5 space-y-3"
+          className="border-t border-[#e5e8ef] dark:border-[#46161c] pt-5 space-y-3"
         >
           <p className="text-xs font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
             Criar especialista próprio ({profile.customSpecialists.length}/6)
@@ -505,7 +505,7 @@ export function BrainEvolutionView({
               value={specName}
               onChange={(e) => setSpecName(e.target.value)}
               placeholder="Nome (ex: Coach de Inglês)"
-              className="px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+              className="px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
             />
             <input
               type="text"
@@ -513,7 +513,7 @@ export function BrainEvolutionView({
               value={specInstruction}
               onChange={(e) => setSpecInstruction(e.target.value)}
               placeholder="Instrução: como ele deve responder e o que cobrar..."
-              className="sm:col-span-2 px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+              className="sm:col-span-2 px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
             />
           </div>
           <button
@@ -523,7 +523,7 @@ export function BrainEvolutionView({
               !specInstruction.trim() ||
               profile.customSpecialists.length >= 6
             }
-            className="px-4 py-2 text-xs font-medium text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] disabled:opacity-40"
+            className="px-4 py-2 text-xs font-medium text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] disabled:opacity-40"
           >
             Salvar especialista
           </button>

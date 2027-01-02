@@ -55,7 +55,7 @@ export function ConversationHistory() {
       <button
         type="button"
         onClick={() => setList(read())}
-        className="text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] whitespace-nowrap"
+        className="text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] whitespace-nowrap"
       >
         Conversas
       </button>

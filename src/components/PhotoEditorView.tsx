@@ -286,20 +286,20 @@ export function PhotoEditorView({
             const f = e.dataTransfer.files?.[0];
             if (f) loadFile(f);
           }}
-          className={`bg-white dark:bg-[#111827] border-2 border-dashed rounded-2xl p-7 sm:p-12 text-center space-y-4 transition-colors ${
+          className={`bg-white dark:bg-[#220609] border-2 border-dashed rounded-2xl p-7 sm:p-12 text-center space-y-4 transition-colors ${
             dragOver
-              ? 'border-[#0f766e] bg-[#ecf7f5]/40 dark:bg-[#0f766e]/15'
+              ? 'border-[#8a6100] bg-[#fbf3dc]/40 dark:bg-[#8a6100]/15'
               : 'border-[#d6dbe4] dark:border-[#334155]'
           }`}
         >
-          <div className="w-12 h-12 mx-auto rounded-xl bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf] flex items-center justify-center">
+          <div className="w-12 h-12 mx-auto rounded-xl bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e] flex items-center justify-center">
             <ImagePlus className="w-6 h-6" />
           </div>
           <div className="space-y-1.5">
             <h2 className="font-display text-xl font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
               Editor de Fotos
             </h2>
-            <p className="text-sm text-[#526071] dark:text-[#94a3b8] max-w-md mx-auto">
+            <p className="text-sm text-[#526071] dark:text-[#bfa3a5] max-w-md mx-auto">
               Ajuste luz, contraste, cor, corte, rotação e texto direto no navegador. Também pode ler documentos, cadernos e exercícios da foto com a Angola IA.
             </p>
           </div>
@@ -307,7 +307,7 @@ export function PhotoEditorView({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] transition-colors"
             >
               <Upload className="w-4 h-4" />
               Carregar foto
@@ -316,7 +316,7 @@ export function PhotoEditorView({
               <button
                 type="button"
                 onClick={onOpenStudio}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0f766e] dark:text-[#2dd4bf] bg-[#ecf7f5] dark:bg-[#0f766e]/20 border border-[#0f766e]/25 rounded-lg hover:opacity-90 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#8a6100] dark:text-[#e0a92e] bg-[#fbf3dc] dark:bg-[#8a6100]/20 border border-[#8a6100]/25 rounded-lg hover:opacity-90 transition-colors"
               >
                 Gerar imagem / modelos
               </button>
@@ -327,13 +327,13 @@ export function PhotoEditorView({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 space-y-4">
-            <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3 min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e5e8ef] dark:border-[#1f2937]">
+            <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-3.5 sm:p-4 flex flex-col gap-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e5e8ef] dark:border-[#46161c]">
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015] whitespace-nowrap"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     Trocar foto
@@ -345,7 +345,7 @@ export function PhotoEditorView({
                     onMouseLeave={() => setShowOriginal(false)}
                     onTouchStart={() => setShowOriginal(true)}
                     onTouchEnd={() => setShowOriginal(false)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#526071] dark:text-[#94a3b8] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#526071] dark:text-[#bfa3a5] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015] whitespace-nowrap"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     Segurar p/ original
@@ -353,7 +353,7 @@ export function PhotoEditorView({
                   <button
                     type="button"
                     onClick={() => setSettings(DEFAULT_SETTINGS)}
-                    className="px-3 py-1.5 text-xs font-medium text-[#526071] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-[#f1f5f9] whitespace-nowrap"
+                    className="px-3 py-1.5 text-xs font-medium text-[#526071] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-[#f1f5f9] whitespace-nowrap"
                   >
                     Redefinir
                   </button>
@@ -364,7 +364,7 @@ export function PhotoEditorView({
                     value={exportFormat}
                     onChange={(e) => setExportFormat(e.target.value as 'png' | 'jpeg')}
                     aria-label="Formato de exportação"
-                    className="px-2.5 py-1.5 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg"
+                    className="px-2.5 py-1.5 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg"
                   >
                     <option value="png">PNG</option>
                     <option value="jpeg">JPG</option>
@@ -372,7 +372,7 @@ export function PhotoEditorView({
                   <button
                     type="button"
                     onClick={handleDownload}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-[#0f766e] rounded-lg hover:bg-[#0d5f59] whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-[#8a6100] rounded-lg hover:bg-[#6f4e00] whitespace-nowrap"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Baixar
@@ -381,7 +381,7 @@ export function PhotoEditorView({
                     <button
                       type="button"
                       onClick={handleSendToChat}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0f766e] dark:text-[#2dd4bf] bg-[#ecf7f5] dark:bg-[#0f766e]/20 border border-[#0f766e]/30 rounded-lg hover:opacity-90 whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#8a6100] dark:text-[#e0a92e] bg-[#fbf3dc] dark:bg-[#8a6100]/20 border border-[#8a6100]/30 rounded-lg hover:opacity-90 whitespace-nowrap"
                     >
                       <Send className="w-3.5 h-3.5" />
                       Enviar p/ chat
@@ -390,7 +390,7 @@ export function PhotoEditorView({
                 </div>
               </div>
 
-              <div className="min-h-[220px] sm:min-h-[300px] max-h-[56dvh] sm:max-h-[540px] flex items-center justify-center bg-[#f1f3f6] dark:bg-[#0f172a] rounded-xl overflow-hidden p-2">
+              <div className="min-h-[220px] sm:min-h-[300px] max-h-[56dvh] sm:max-h-[540px] flex items-center justify-center bg-[#f1f3f6] dark:bg-[#1c0507] rounded-xl overflow-hidden p-2">
                 <canvas
                   ref={canvasRef}
                   className="max-w-full max-h-[52dvh] sm:max-h-[500px] object-contain rounded-lg"
@@ -398,10 +398,10 @@ export function PhotoEditorView({
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-4 sm:p-5 space-y-3 min-w-0">
+            <div className="bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-4 sm:p-5 space-y-3 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <ScanText className="w-4 h-4 text-[#0f766e] dark:text-[#2dd4bf] shrink-0" />
+                  <ScanText className="w-4 h-4 text-[#8a6100] dark:text-[#e0a92e] shrink-0" />
                   <h3 className="font-display text-sm font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
                     Análise e leitura com Angola IA
                   </h3>
@@ -413,7 +413,7 @@ export function PhotoEditorView({
                     onClick={() =>
                       void handleAnalyze('Extraia fielmente todo o texto visível nesta imagem.')
                     }
-                    className="px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b] disabled:opacity-50 whitespace-nowrap"
+                    className="px-3 py-1.5 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015] disabled:opacity-50 whitespace-nowrap"
                   >
                     Extrair texto (OCR)
                   </button>
@@ -425,7 +425,7 @@ export function PhotoEditorView({
                         'Se houver um exercício, fórmula, tabela ou código nesta foto, resolva passo a passo de forma clara.'
                       )
                     }
-                    className="px-3 py-1.5 text-xs font-medium text-[#0f766e] dark:text-[#2dd4bf] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#ecf7f5] dark:hover:bg-[#0f766e]/20 disabled:opacity-50 whitespace-nowrap"
+                    className="px-3 py-1.5 text-xs font-medium text-[#8a6100] dark:text-[#e0a92e] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#fbf3dc] dark:hover:bg-[#8a6100]/20 disabled:opacity-50 whitespace-nowrap"
                   >
                     Resolver exercício
                   </button>
@@ -438,13 +438,13 @@ export function PhotoEditorView({
                   value={visionPrompt}
                   onChange={(e) => setVisionPrompt(e.target.value)}
                   placeholder="Pergunte algo sobre a foto ou peça sugestões de edição..."
-                  className="flex-1 min-w-0 px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#94a3b8] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                  className="flex-1 min-w-0 px-3 py-2 text-sm text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#bfa3a5] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
                 />
                 <button
                   type="button"
                   disabled={analyzing}
                   onClick={() => void handleAnalyze()}
-                  className="px-4 py-2.5 sm:py-2 text-xs font-semibold text-white bg-[#0f172a] dark:bg-[#0f766e] rounded-lg hover:bg-[#1e293b] dark:hover:bg-[#0d5f59] disabled:opacity-50 whitespace-nowrap shrink-0"
+                  className="px-4 py-2.5 sm:py-2 text-xs font-semibold text-white bg-[#0f172a] dark:bg-[#8a6100] rounded-lg hover:bg-[#371015] dark:hover:bg-[#6f4e00] disabled:opacity-50 whitespace-nowrap shrink-0"
                 >
                   {analyzing && <><GoldStar size={14} />{' '}</>}
               {analyzing ? 'Analisando...' : 'Analisar'}
@@ -453,23 +453,23 @@ export function PhotoEditorView({
 
               {errorMsg && <p role="alert" className="text-xs text-[#dc2626] dark:text-[#f87171]">{errorMsg}</p>}
               {analysisResult && (
-                <div className="pt-2 border-t border-[#e5e8ef] dark:border-[#1f2937] min-w-0">
+                <div className="pt-2 border-t border-[#e5e8ef] dark:border-[#46161c] min-w-0">
                   <MarkdownMessage content={analysisResult} />
                 </div>
               )}
             </div>
           </div>
 
-          <aside className="lg:col-span-4 bg-white dark:bg-[#111827] border border-[#e5e8ef] dark:border-[#1f2937] rounded-2xl p-5 space-y-6">
+          <aside className="lg:col-span-4 bg-white dark:bg-[#220609] border border-[#e5e8ef] dark:border-[#46161c] rounded-2xl p-5 space-y-6">
             <div className="space-y-2.5">
-              <h3 className="text-xs font-semibold text-[#526071] dark:text-[#94a3b8]">Filtros rápidos</h3>
+              <h3 className="text-xs font-semibold text-[#526071] dark:text-[#bfa3a5]">Filtros rápidos</h3>
               <div className="grid grid-cols-2 gap-2">
                 {PRESETS.map((preset) => (
                   <button
                     key={preset.name}
                     type="button"
                     onClick={() => setSettings((prev) => ({ ...prev, ...preset.patch }))}
-                    className="px-3 py-2 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:border-[#0f766e] hover:text-[#0f766e] dark:hover:text-[#2dd4bf] transition-colors"
+                    className="px-3 py-2 text-xs font-medium text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:border-[#8a6100] hover:text-[#8a6100] dark:hover:text-[#e0a92e] transition-colors"
                   >
                     {preset.name}
                   </button>
@@ -477,8 +477,8 @@ export function PhotoEditorView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-[#e5e8ef] dark:border-[#1f2937]">
-              <h3 className="text-xs font-semibold text-[#526071] dark:text-[#94a3b8]">Ajustes de luz e cor</h3>
+            <div className="space-y-3 pt-4 border-t border-[#e5e8ef] dark:border-[#46161c]">
+              <h3 className="text-xs font-semibold text-[#526071] dark:text-[#bfa3a5]">Ajustes de luz e cor</h3>
               {(
                 [
                   { key: 'brightness', label: 'Brilho', min: 40, max: 180, unit: '%' },
@@ -490,7 +490,7 @@ export function PhotoEditorView({
                 ] as const
               ).map((slider) => (
                 <label key={slider.key} className="block space-y-1">
-                  <div className="flex justify-between text-xs text-[#526071] dark:text-[#94a3b8]">
+                  <div className="flex justify-between text-xs text-[#526071] dark:text-[#bfa3a5]">
                     <span>{slider.label}</span>
                     <span className="font-mono tabular-nums">
                       {settings[slider.key]}
@@ -503,20 +503,20 @@ export function PhotoEditorView({
                     max={slider.max}
                     value={settings[slider.key]}
                     onChange={(e) => updateSetting(slider.key, Number(e.target.value))}
-                    className="w-full accent-[#0f766e]"
+                    className="w-full accent-[#8a6100]"
                   />
                 </label>
               ))}
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-[#e5e8ef] dark:border-[#1f2937]">
-              <h3 className="text-xs font-semibold text-[#526071] dark:text-[#94a3b8]">Enquadramento e rotação</h3>
+            <div className="space-y-3 pt-4 border-t border-[#e5e8ef] dark:border-[#46161c]">
+              <h3 className="text-xs font-semibold text-[#526071] dark:text-[#bfa3a5]">Enquadramento e rotação</h3>
               <div className="grid grid-cols-4 gap-2">
                 <button
                   type="button"
                   title="Girar à esquerda"
                   onClick={() => updateSetting('rotation', settings.rotation - 90)}
-                  className="p-2 flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]"
+                  className="p-2 flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015]"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -524,7 +524,7 @@ export function PhotoEditorView({
                   type="button"
                   title="Girar à direita"
                   onClick={() => updateSetting('rotation', settings.rotation + 90)}
-                  className="p-2 flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]"
+                  className="p-2 flex items-center justify-center text-[#0f172a] dark:text-[#f1f5f9] border border-[#e5e8ef] dark:border-[#334155] rounded-lg hover:bg-[#f7f8fa] dark:hover:bg-[#371015]"
                 >
                   <RotateCw className="w-4 h-4" />
                 </button>
@@ -534,8 +534,8 @@ export function PhotoEditorView({
                   onClick={() => updateSetting('flipH', !settings.flipH)}
                   className={`p-2 flex items-center justify-center border rounded-lg ${
                     settings.flipH
-                      ? 'border-[#0f766e] bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                      : 'border-[#e5e8ef] dark:border-[#334155] text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]'
+                      ? 'border-[#8a6100] bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                      : 'border-[#e5e8ef] dark:border-[#334155] text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]'
                   }`}
                 >
                   <FlipHorizontal className="w-4 h-4" />
@@ -546,8 +546,8 @@ export function PhotoEditorView({
                   onClick={() => updateSetting('flipV', !settings.flipV)}
                   className={`p-2 flex items-center justify-center border rounded-lg ${
                     settings.flipV
-                      ? 'border-[#0f766e] bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                      : 'border-[#e5e8ef] dark:border-[#334155] text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#1e293b]'
+                      ? 'border-[#8a6100] bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                      : 'border-[#e5e8ef] dark:border-[#334155] text-[#0f172a] dark:text-[#f1f5f9] hover:bg-[#f7f8fa] dark:hover:bg-[#371015]'
                   }`}
                 >
                   <FlipVertical className="w-4 h-4" />
@@ -562,8 +562,8 @@ export function PhotoEditorView({
                     onClick={() => updateSetting('aspect', ratio)}
                     className={`px-2.5 py-1 text-xs font-mono rounded-md border transition-colors ${
                       settings.aspect === ratio
-                        ? 'border-[#0f766e] bg-[#ecf7f5] dark:bg-[#0f766e]/20 text-[#0f766e] dark:text-[#2dd4bf]'
-                        : 'border-[#e5e8ef] dark:border-[#334155] text-[#526071] dark:text-[#94a3b8] hover:text-[#0f172a] dark:hover:text-[#f1f5f9]'
+                        ? 'border-[#8a6100] bg-[#fbf3dc] dark:bg-[#8a6100]/20 text-[#8a6100] dark:text-[#e0a92e]'
+                        : 'border-[#e5e8ef] dark:border-[#334155] text-[#526071] dark:text-[#bfa3a5] hover:text-[#0f172a] dark:hover:text-[#f1f5f9]'
                     }`}
                   >
                     {ratio === 'original' ? 'Orig' : ratio}
@@ -572,8 +572,8 @@ export function PhotoEditorView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-[#e5e8ef] dark:border-[#1f2937]">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#526071] dark:text-[#94a3b8]">
+            <div className="space-y-3 pt-4 border-t border-[#e5e8ef] dark:border-[#46161c]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#526071] dark:text-[#bfa3a5]">
                 <Type className="w-3.5 h-3.5" />
                 <span>Texto sobre a foto</span>
               </div>
@@ -583,7 +583,7 @@ export function PhotoEditorView({
                 value={settings.overlayText}
                 onChange={(e) => updateSetting('overlayText', e.target.value)}
                 placeholder="Legenda ou título..."
-                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#94a3b8] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#0f766e]"
+                className="w-full px-3 py-2 text-xs text-[#0f172a] dark:text-[#f1f5f9] placeholder:text-[#bfa3a5] dark:placeholder:text-[#64748b] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg focus:outline-none focus:border-[#8a6100]"
               />
               <div className="flex items-center gap-2">
                 <input
@@ -591,7 +591,7 @@ export function PhotoEditorView({
                   value={settings.overlayColor}
                   onChange={(e) => updateSetting('overlayColor', e.target.value)}
                   aria-label="Cor do texto"
-                  className="w-8 h-8 rounded border border-[#e5e8ef] dark:border-[#334155] bg-white dark:bg-[#0b1120] cursor-pointer"
+                  className="w-8 h-8 rounded border border-[#e5e8ef] dark:border-[#334155] bg-white dark:bg-[#160305] cursor-pointer"
                 />
                 <select
                   value={settings.overlayPosition}
@@ -599,7 +599,7 @@ export function PhotoEditorView({
                     updateSetting('overlayPosition', e.target.value as 'top' | 'center' | 'bottom')
                   }
                   aria-label="Posição do texto"
-                  className="flex-1 px-2.5 py-1.5 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#0b1120] border border-[#e5e8ef] dark:border-[#334155] rounded-lg"
+                  className="flex-1 px-2.5 py-1.5 text-xs text-[#0f172a] dark:text-[#f1f5f9] bg-[#f7f8fa] dark:bg-[#160305] border border-[#e5e8ef] dark:border-[#334155] rounded-lg"
                 >
                   <option value="top">Topo</option>
                   <option value="center">Centro</option>

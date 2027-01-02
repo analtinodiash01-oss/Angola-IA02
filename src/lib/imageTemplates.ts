@@ -19,12 +19,12 @@ export const IMAGE_STYLES = [
 ] as const;
 
 export const IMAGE_PALETTES: Array<{ id: string; name: string; colors: [string, string, string, string] }> = [
-  { id: 'esmeralda', name: 'Esmeralda Angola', colors: ['#0b1f1c', '#0f766e', '#2dd4bf', '#f0fdfa'] },
-  { id: 'executiva', name: 'Noite Executiva', colors: ['#0b1120', '#1e293b', '#38bdf8', '#f8fafc'] },
+  { id: 'esmeralda', name: 'Esmeralda Angola', colors: ['#2e1e06', '#8a6100', '#e0a92e', '#fdf8e8'] },
+  { id: 'executiva', name: 'Noite Executiva', colors: ['#160305', '#371015', '#38bdf8', '#f8fafc'] },
   { id: 'terracota', name: 'Terracota Quente', colors: ['#2b140d', '#c2410c', '#fbbf24', '#fff7ed'] },
-  { id: 'minimal', name: 'Minimal Claro', colors: ['#f8fafc', '#0f172a', '#0f766e', '#cbd5e1'] },
-  { id: 'ouro', name: 'Ouro & Grafite', colors: ['#111827', '#374151', '#d97706', '#fef3c7'] },
-  { id: 'oceano', name: 'Oceano Profundo', colors: ['#0c1a3a', '#1d4ed8', '#67e8f9', '#eff6ff'] },
+  { id: 'minimal', name: 'Minimal Claro', colors: ['#f8fafc', '#0f172a', '#8a6100', '#cbd5e1'] },
+  { id: 'ouro', name: 'Ouro & Grafite', colors: ['#220609', '#374151', '#d97706', '#fef3c7'] },
+  { id: 'oceano', name: 'Oceano Profundo', colors: ['#2a070b', '#1d4ed8', '#67e8f9', '#eff6ff'] },
 ];
 
 export const BUILT_IN_IMAGE_TEMPLATES: ImageModelTemplate[] = [
